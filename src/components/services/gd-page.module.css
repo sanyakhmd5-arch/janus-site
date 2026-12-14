@@ -1,0 +1,1546 @@
+/* ============================================================
+   JANUS — Graphic Design service page (Task 49) — page-local styles.
+   CSS MODULE: no global leakage; dark theme via :global(.dark).
+   Base = LIGHT (ivory) design · :global(.dark) = navy overrides.
+   Breakpoints: 320–430 · 640+ · 768+ · 1024+ · 1280+.
+   ============================================================ */
+
+/* ============ 0. Section primitives ============ */
+
+.gdKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #0b3a78;
+  font-weight: 700;
+}
+.gdKicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #168cff);
+}
+:global(.dark) .gdKicker {
+  color: #7cc8ff;
+}
+:global(.dark) .gdKicker::before {
+  background: linear-gradient(90deg, transparent, #20cfff);
+}
+
+.gdH2 {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: #071a33;
+  font-size: clamp(1.55rem, 3.6vw, 2.6rem);
+  margin: 0;
+  text-wrap: balance;
+}
+:global(.dark) .gdH2 {
+  color: #f5f2ea;
+}
+
+.gdSecDesc {
+  color: rgba(7, 26, 51, 0.72);
+  font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+  line-height: 1.85;
+  max-width: 620px;
+  margin: 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdSecDesc {
+  color: rgba(245, 242, 234, 0.72);
+}
+
+.gdSecHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  margin-bottom: clamp(2.4rem, 5vw, 4rem);
+}
+.gdSecHead .gdSecDesc {
+  text-align: center;
+}
+
+/* ============ 1. Hero — Task GD-53: full-screen cinematic background ============
+   Desktop (≥768): artwork LEFT + calm dark RIGHT — text block (≈480px) sits on
+   the dark right side (RTL start side; pushed right in LTR too, because the
+   supplied artwork is not language-mirrored).
+   Mobile (<768): artwork TOP + empty dark lower half — text bottom-anchored.
+   Dark navy in BOTH themes (spec overlays + white text); the section keeps a
+   dark gradient fallback so text stays readable if the image fails to load. */
+
+.gdHero {
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding-top: 84px;
+  padding-bottom: 56px;
+  /* light fallback (pale daylight — matches the light hero renders) */
+  background:
+    radial-gradient(1100px 560px at 82% -12%, rgba(22, 140, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, #f4f8fc 0%, #eef4fa 58%, #e9f1f8 100%);
+}
+:global(.dark) .gdHero {
+  /* dark fallback (the cinematic hero is always dark) — unchanged */
+  background:
+    radial-gradient(1100px 560px at 82% -12%, rgba(22, 140, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #0a2749 0%, #071a33 58%, #050f1f 100%);
+}
+
+/* background layer — <picture> art direction, eager (LCP), object-fit: cover */
+.gdHero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.gdHero__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* readability scrim — the spec gradients are the BASE layer. Supplementary
+   layers (below) extend the calm zone where the cover-crop geometry demands it:
+   - 768-1279: cover-crop pushes the artwork's right edge past the 480px text
+     column, so a right-side scrim keeps the mandated 4.5:1 contrast.
+   - <768: the supplied artwork's calm zone starts at ~57% height while the
+     text block is taller, so the dark zone extends upward (artwork top stays
+     clearly visible above ~32%). */
+.gdHero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(5, 15, 35, 0.85) 0%,
+    rgba(5, 15, 35, 0.55) 45%,
+    rgba(5, 15, 35, 0.15) 100%
+  );
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .gdHero__scrim {
+    background:
+      linear-gradient(to left, rgba(5, 15, 35, 0.78) 0%, rgba(5, 15, 35, 0.5) 50%, rgba(5, 15, 35, 0) 100%),
+      linear-gradient(to left, rgba(5, 15, 35, 0.85) 0%, rgba(5, 15, 35, 0.55) 45%, rgba(5, 15, 35, 0.15) 100%);
+  }
+}
+@media (max-width: 767px) {
+  .gdHero__scrim {
+    background:
+      linear-gradient(to top, rgba(5, 15, 35, 0.45) 32%, rgba(5, 15, 35, 0.45) 48%, rgba(5, 15, 35, 0) 68%),
+      linear-gradient(to top, rgba(5, 15, 35, 0.9) 0%, rgba(5, 15, 35, 0.5) 50%, rgba(5, 15, 35, 0.1) 100%);
+  }
+}
+
+/* LIGHT-theme wash — NOT a dark overlay: a pale veil that only guarantees the
+   mandated 4.5:1 calm zone where the cover-crop geometry needs it.
+   Desktop ≥1280: none (the baked-in pale zone is wide enough).
+   768–1279: right-side veil (cover-crop pushes the artwork edge inward).
+   Mobile: lower-half veil (the transition band ~45–55% gets evened out). */
+.gdHero__scrimLight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: none;
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .gdHero__scrimLight {
+    background: linear-gradient(
+      to left,
+      rgba(243, 248, 253, 0.92) 0%,
+      rgba(243, 248, 253, 0.55) 34%,
+      rgba(243, 248, 253, 0) 62%
+    );
+  }
+}
+@media (max-width: 767px) {
+  .gdHero__scrimLight {
+    background: linear-gradient(
+      to top,
+      rgba(243, 248, 253, 0.96) 0%,
+      rgba(243, 248, 253, 0.72) 34%,
+      rgba(243, 248, 253, 0) 58%
+    );
+  }
+}
+
+.gdHero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* breadcrumb — light on the cinematic hero (both themes); lives INSIDE the
+   text column so its glyphs always sit in the calm zone. On mobile it gets
+   the site's glass-chip treatment to guarantee legibility over the artwork
+   transition band. */
+.gdHero__crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3d5273; /* light: spec breadcrumb ink */
+}
+:global(.dark) .gdHero__crumb {
+  color: rgba(245, 242, 234, 0.78); /* unchanged dark value */
+}
+@media (min-width: 640px) {
+  .gdHero__crumb {
+    margin-bottom: 28px;
+  }
+}
+.gdHero__crumb a {
+  color: inherit;
+}
+.gdHero__crumbHere {
+  color: #2b3f5e; /* light: slightly deeper current-page ink */
+}
+:global(.dark) .gdHero__crumbHere {
+  color: rgba(245, 242, 234, 0.92); /* unchanged dark value */
+}
+@media (max-width: 767px) {
+  .gdHero__crumb {
+    display: inline-flex;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.75); /* light glass over the pale zone */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #3d5273;
+  }
+  :global(.dark) .gdHero__crumb {
+    background: rgba(5, 15, 35, 0.72);
+    color: rgba(245, 242, 234, 0.9); /* extra margin over the artwork transition band */
+  }
+}
+
+/* text block — ≈480px on the calm dark side */
+.gdHero__content {
+  max-width: 480px;
+}
+:global([dir="ltr"]) .gdHero__content {
+  /* EN: push to the same right-hand dark zone the artwork-free side occupies */
+  margin-inline-start: auto;
+}
+
+.gdHero__kicker {
+  font-size: 12px;
+  color: #0b5fd1; /* light: spec kicker ink */
+}
+:global(.dark) .gdHero__kicker {
+  color: #7cc8ff; /* unchanged dark value */
+}
+.gdHero__kicker::before {
+  background: linear-gradient(90deg, transparent, #20cfff);
+}
+@media (max-width: 767px) {
+  .gdHero__kicker {
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  :global(.dark) .gdHero__kicker {
+    background: rgba(5, 15, 35, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.gdHero__title {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3.4vw, 2.5rem);
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  color: #0a1a33; /* light: spec headline navy — no shadow on the pale zone */
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+:global(.dark) .gdHero__title {
+  color: #ffffff; /* unchanged dark value */
+  text-shadow: 0 1px 18px rgba(4, 12, 26, 0.35);
+}
+.gdHero__title .hl {
+  color: #0b6fe8; /* light: spec accent word */
+}
+:global(.dark) .gdHero__title .hl {
+  background: linear-gradient(105deg, #7cc8ff 0%, #20cfff 90%); /* unchanged dark */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Latin lines are longer — size down so they wrap gracefully inside 480px */
+.gdHero__title:lang(en) {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.gdHero__desc {
+  color: #2b3f5e; /* light: spec paragraph ink */
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.85;
+  max-width: 100%;
+  margin: 16px 0 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdHero__desc {
+  color: rgba(245, 242, 234, 0.85); /* unchanged dark value */
+  text-shadow: 0 1px 14px rgba(4, 12, 26, 0.35);
+}
+
+.gdHero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+/* ghost CTA — light theme: spec treatment (1.5px blue border + white 60% fill) */
+.gdHero__cta :global(.btn-janus-ghost) {
+  color: #0b6fe8;
+  border: 1.5px solid rgba(11, 111, 232, 0.8);
+  background: rgba(255, 255, 255, 0.6);
+}
+.gdHero__cta :global(.btn-janus-ghost):hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #0b6fe8;
+}
+/* primary CTA — light theme: spec solid #0B6FE8 (dark keeps the global gradient) */
+.gdHero__cta :global(.btn-janus) {
+  background: #0b6fe8;
+}
+/* dark theme — the approved cinematic values, unchanged */
+:global(.dark) .gdHero__cta :global(.btn-janus) {
+  background: linear-gradient(120deg, #3aa6ff 0%, #168cff 55%, #0b6bd6 100%);
+}
+:global(.dark) .gdHero__cta :global(.btn-janus-ghost) {
+  color: #f5f2ea;
+  border: 1.5px solid rgba(22, 140, 255, 0.65);
+  background: rgba(5, 15, 35, 0.35);
+}
+:global(.dark) .gdHero__cta :global(.btn-janus-ghost):hover {
+  background: rgba(22, 140, 255, 0.16);
+}
+
+/* mobile — anchor the text block to the dark lower half of the hero;
+   tightened typography keeps the block inside the extended calm zone */
+@media (max-width: 767px) {
+  .gdHero {
+    min-height: 100vh; /* fallback */
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-top: 96px;
+    padding-bottom: clamp(24px, 5vh, 48px);
+  }
+  .gdHero__title {
+    font-size: 1.5rem;
+    line-height: 1.24;
+  }
+  .gdHero__desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+  .gdHero__cta {
+    margin-top: 18px;
+  }
+}
+
+/* ============ 2. Philosophy of Design (editorial) ============ */
+
+.gdIntro {
+  position: relative;
+}
+.gdIntro__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 3.6vw, 52px);
+  align-items: center;
+  border-radius: 18px;
+  padding: clamp(18px, 3.4vw, 44px);
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f2 100%);
+  border: 1px solid rgba(11, 58, 120, 0.12);
+  box-shadow: 0 30px 80px -40px rgba(7, 26, 51, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+:global(.dark) .gdIntro__card {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.14);
+  box-shadow: 0 30px 90px -44px rgba(0, 0, 0, 0.7);
+}
+@media (min-width: 900px) {
+  .gdIntro__card {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+}
+
+.gdIntro__media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(11, 58, 120, 0.14), 0 18px 44px -22px rgba(7, 26, 51, 0.3);
+}
+:global(.dark) .gdIntro__media {
+  box-shadow: 0 0 0 1px rgba(124, 200, 255, 0.18), 0 22px 54px -24px rgba(0, 0, 0, 0.6);
+}
+.gdIntro__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gdIntro__text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gdIntro__rule {
+  height: 1px;
+  width: min(210px, 46%);
+  background: linear-gradient(90deg, #168cff, transparent);
+}
+:global(.dark) .gdIntro__rule {
+  background: linear-gradient(90deg, #20cfff, transparent);
+}
+.gdIntro__p {
+  color: rgba(7, 26, 51, 0.78);
+  font-size: clamp(0.94rem, 1.4vw, 1.04rem);
+  line-height: 1.95;
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+.gdIntro__p:last-child {
+  margin-bottom: 0;
+}
+:global(.dark) .gdIntro__p {
+  color: rgba(245, 242, 234, 0.78);
+}
+.gdIntro__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.gdIntro__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: #0b3a78;
+  background: rgba(22, 140, 255, 0.08);
+  border: 1px solid rgba(22, 140, 255, 0.22);
+}
+:global(.dark) .gdIntro__mark {
+  color: #aee2ff;
+  background: rgba(22, 140, 255, 0.1);
+  border: 1px solid rgba(124, 200, 255, 0.22);
+}
+
+/* ============ 3. Creative services (6 premium cards) ============ */
+
+.gdSvc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 26px);
+}
+@media (min-width: 640px) {
+  .gdSvc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .gdSvc__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gdSvc__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(11, 58, 120, 0.1);
+  box-shadow: 0 22px 60px -34px rgba(7, 26, 51, 0.25);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s, border-color 0.45s;
+}
+:global(.dark) .gdSvc__card {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.12);
+  box-shadow: 0 26px 70px -38px rgba(0, 0, 0, 0.66);
+}
+.gdSvc__card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(22, 140, 255, 0.4);
+  box-shadow: 0 34px 80px -34px rgba(22, 140, 255, 0.4);
+}
+:global(.dark) .gdSvc__card:hover {
+  border-color: rgba(32, 207, 255, 0.38);
+  box-shadow: 0 34px 90px -36px rgba(22, 140, 255, 0.38);
+}
+
+.gdSvc__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e8eef7;
+}
+:global(.dark) .gdSvc__stage {
+  background: #0a2544;
+}
+.gdSvc__stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gdSvc__card:hover .gdSvc__stage img {
+  transform: scale(1.045);
+}
+.gdSvc__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 26, 51, 0.22));
+}
+:global(.dark) .gdSvc__stage::after {
+  background: linear-gradient(180deg, rgba(7, 26, 51, 0.04) 0%, transparent 40%, rgba(4, 12, 24, 0.42));
+}
+
+.gdSvc__bar {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  display: inline-flex;
+  gap: 5px;
+  z-index: 2;
+}
+.gdSvc__bar span {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(245, 242, 234, 0.85);
+}
+
+.gdSvc__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2.6vw, 26px);
+}
+.gdSvc__title {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+  color: #071a33;
+  margin: 0;
+}
+:global(.dark) .gdSvc__title {
+  color: #f5f2ea;
+}
+.gdSvc__desc {
+  color: rgba(7, 26, 51, 0.7);
+  font-size: 0.93rem;
+  line-height: 1.8;
+  margin: 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdSvc__desc {
+  color: rgba(245, 242, 234, 0.7);
+}
+
+/* ============ 4. Portfolio showcase ============ */
+
+.gdPf__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+.gdPf__filter {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: rgba(7, 26, 51, 0.7);
+  background: rgba(11, 58, 120, 0.05);
+  border: 1px solid rgba(11, 58, 120, 0.16);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.gdPf__filter:hover {
+  border-color: rgba(22, 140, 255, 0.5);
+  color: #0b3a78;
+}
+:global(.dark) .gdPf__filter {
+  color: rgba(245, 242, 234, 0.72);
+  background: rgba(124, 200, 255, 0.05);
+  border: 1px solid rgba(124, 200, 255, 0.18);
+}
+:global(.dark) .gdPf__filter:hover {
+  color: #aee2ff;
+  border-color: rgba(32, 207, 255, 0.5);
+}
+.gdPf__filter[data-active="true"] {
+  color: #ffffff;
+  background: linear-gradient(120deg, #3aa6ff 0%, #168cff 60%, #0b6bd6 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 22px -10px rgba(22, 140, 255, 0.6);
+}
+
+.gdPf__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(7, 26, 51, 0.62);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(11, 58, 120, 0.3);
+  background: rgba(11, 58, 120, 0.03);
+  max-width: 100%;
+}
+:global(.dark) .gdPf__note {
+  color: rgba(245, 242, 234, 0.66);
+  border-color: rgba(124, 200, 255, 0.32);
+  background: rgba(124, 200, 255, 0.04);
+}
+
+.gdPf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+}
+@media (min-width: 640px) {
+  .gdPf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .gdPf__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .gdPf__itemWide {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.gdPf__item {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #e8eef7;
+  border: 1px solid rgba(11, 58, 120, 0.1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s, border-color 0.5s;
+}
+:global(.dark) .gdPf__item {
+  background: #0a2544;
+  border: 1px solid rgba(124, 200, 255, 0.12);
+}
+.gdPf__item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(22, 140, 255, 0.45);
+  box-shadow: 0 26px 60px -30px rgba(22, 140, 255, 0.4);
+}
+:global(.dark) .gdPf__item:hover {
+  border-color: rgba(32, 207, 255, 0.42);
+  box-shadow: 0 26px 64px -30px rgba(22, 140, 255, 0.36);
+}
+.gdPf__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* Task-53 §01: fixed 4:3 ratio for the grid (center focal point) */
+  aspect-ratio: 4 / 3;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gdPf__item:hover img {
+  transform: scale(1.05);
+}
+.gdPf__itemWide img {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.gdPf__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  gap: 6px;
+  background: linear-gradient(180deg, transparent 40%, rgba(4, 12, 24, 0.82));
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 2;
+}
+.gdPf__item:hover .gdPf__overlay,
+.gdPf__item:focus-visible .gdPf__overlay {
+  opacity: 1;
+}
+.gdPf__overlayCat {
+  font-size: 11px;
+  font-weight: 700;
+  color: #20cfff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gdPf__overlayTitle {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.98rem, 1.6vw, 1.14rem);
+  color: #f5f2ea;
+}
+.gdPf__concept {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f5f2ea;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 26, 51, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(245, 242, 234, 0.25);
+}
+
+/* lightbox */
+.gdPf__lightbox {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a1526;
+  padding: 0;
+  max-width: min(920px, 92vw);
+}
+.gdPf__lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gdPf__lightboxBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(124, 200, 255, 0.16);
+  color: #f5f2ea;
+}
+.gdPf__lightboxTitle {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.gdPf__lightboxCat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #20cfff;
+  letter-spacing: 0.06em;
+}
+
+/* ============ 5. Capabilities (creative studio grid) ============ */
+
+.gdCaps__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 16px);
+  counter-reset: gdcap;
+}
+@media (min-width: 768px) {
+  .gdCaps__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .gdCaps__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.gdCaps__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 58, 120, 0.1);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s, box-shadow 0.4s;
+}
+:global(.dark) .gdCaps__tile {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.12);
+}
+.gdCaps__tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 140, 255, 0.42);
+  box-shadow: 0 20px 44px -22px rgba(22, 140, 255, 0.35);
+}
+:global(.dark) .gdCaps__tile:hover {
+  border-color: rgba(32, 207, 255, 0.4);
+  box-shadow: 0 20px 48px -22px rgba(22, 140, 255, 0.34);
+}
+
+.gdCaps__iconChip {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #0b3a78;
+  background: rgba(22, 140, 255, 0.1);
+  border: 1px solid rgba(22, 140, 255, 0.22);
+}
+:global(.dark) .gdCaps__iconChip {
+  color: #20cfff;
+  background: rgba(32, 207, 255, 0.08);
+  border: 1px solid rgba(124, 200, 255, 0.2);
+}
+.gdCaps__tileTitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #071a33;
+  margin: 0;
+  line-height: 1.5;
+}
+:global(.dark) .gdCaps__tileTitle {
+  color: #f5f2ea;
+}
+
+/* the "specimen strip" — a tiny brand-application preview per tile */
+.gdCaps__spec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 8px;
+}
+.gdCaps__spec i {
+  display: block;
+  border-radius: 2px;
+  background: rgba(11, 58, 120, 0.28);
+}
+:global(.dark) .gdCaps__spec i {
+  background: rgba(124, 200, 255, 0.3);
+}
+.gdCaps__spec i:nth-child(1) { width: 26px; height: 3px; }
+.gdCaps__spec i:nth-child(2) { width: 14px; height: 3px; opacity: 0.7; }
+.gdCaps__spec i:nth-child(3) { width: 8px; height: 8px; background: #168cff; opacity: 0.85; border-radius: 999px; }
+:global(.dark) .gdCaps__spec i:nth-child(3) { background: #20cfff; }
+.gdCaps__spec i:nth-child(4) { width: 14px; height: 3px; opacity: 0.7; }
+.gdCaps__spec i:nth-child(5) { width: 20px; height: 3px; opacity: 0.5; }
+
+/* ============ 6. Use cases (editorial rows) ============ */
+
+.gdUc__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.2rem, 4vw, 3.6rem);
+}
+.gdUc__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .gdUc__row {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  }
+  .gdUc__rowFlip {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  }
+  .gdUc__rowFlip .gdUc__media {
+    order: 2;
+  }
+  .gdUc__rowFlip .gdUc__body {
+    order: 1;
+  }
+}
+.gdUc__media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(11, 58, 120, 0.12), 0 24px 60px -32px rgba(7, 26, 51, 0.32);
+}
+:global(.dark) .gdUc__media {
+  box-shadow: 0 0 0 1px rgba(124, 200, 255, 0.16), 0 28px 66px -34px rgba(0, 0, 0, 0.66);
+}
+.gdUc__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gdUc__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gdUc__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #168cff;
+}
+:global(.dark) .gdUc__mark {
+  color: #20cfff;
+}
+.gdUc__mark::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+.gdUc__title {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  color: #071a33;
+  margin: 0;
+  line-height: 1.4;
+}
+:global(.dark) .gdUc__title {
+  color: #f5f2ea;
+}
+.gdUc__desc {
+  color: rgba(7, 26, 51, 0.72);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.9;
+  margin: 0;
+  max-width: 520px;
+  text-wrap: pretty;
+}
+:global(.dark) .gdUc__desc {
+  color: rgba(245, 242, 234, 0.72);
+}
+
+/* ============ 7. Workflow (connected timeline) ============ */
+
+.gdFlow {
+  position: relative;
+}
+.gdFlow__rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0;
+}
+@media (min-width: 900px) {
+  .gdFlow__rail {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+  }
+}
+
+.gdFlow__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 58, 120, 0.1);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+:global(.dark) .gdFlow__node {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.12);
+}
+.gdFlow__node[data-active="true"] {
+  border-color: rgba(22, 140, 255, 0.5);
+  box-shadow: 0 18px 44px -24px rgba(22, 140, 255, 0.45);
+}
+:global(.dark) .gdFlow__node[data-active="true"] {
+  border-color: rgba(32, 207, 255, 0.45);
+  box-shadow: 0 18px 48px -24px rgba(22, 140, 255, 0.4);
+}
+
+.gdFlow__marker {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 140, 255, 0.1);
+  border: 1px solid rgba(22, 140, 255, 0.3);
+  color: #0b3a78;
+  position: relative;
+  z-index: 2;
+}
+:global(.dark) .gdFlow__marker {
+  color: #aee2ff;
+  background: rgba(32, 207, 255, 0.08);
+  border: 1px solid rgba(124, 200, 255, 0.3);
+}
+.gdFlow__node[data-active="true"] .gdFlow__marker {
+  background: linear-gradient(120deg, #3aa6ff 0%, #168cff 60%, #0b6bd6 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 0 6px rgba(22, 140, 255, 0.14), 0 10px 26px -10px rgba(22, 140, 255, 0.55);
+}
+
+.gdFlow__title {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  color: #071a33;
+  margin: 0;
+}
+:global(.dark) .gdFlow__title {
+  color: #f5f2ea;
+}
+.gdFlow__desc {
+  color: rgba(7, 26, 51, 0.7);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdFlow__desc {
+  color: rgba(245, 242, 234, 0.7);
+}
+
+/* connectors: vertical line on mobile, horizontal on desktop */
+.gdFlow__line {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(22, 140, 255, 0.55), rgba(32, 207, 255, 0.3));
+  border-radius: 999px;
+  z-index: 1;
+}
+.gdFlow__track {
+  position: absolute;
+  background: rgba(11, 58, 120, 0.14);
+  border-radius: 999px;
+}
+:global(.dark) .gdFlow__track {
+  background: rgba(124, 200, 255, 0.14);
+}
+
+/* desktop: horizontal spine between markers */
+@media (min-width: 900px) {
+  .gdFlow__trackH {
+    left: calc(10% + 34px);
+    right: calc(10% + 34px);
+    top: calc(clamp(16px, 2.4vw, 24px) + 23px);
+    height: 2px;
+  }
+  .gdFlow__lineH {
+    left: calc(10% + 34px);
+    right: auto;
+    top: calc(clamp(16px, 2.4vw, 24px) + 23px);
+    height: 2px;
+    width: 0;
+  }
+}
+/* mobile: vertical spine along the marker column */
+@media (max-width: 899px) {
+  .gdFlow__trackV {
+    top: 26px;
+    bottom: 26px;
+    inset-inline-start: calc(clamp(16px, 2.4vw, 24px) + 23px);
+    width: 2px;
+  }
+  .gdFlow__lineV {
+    top: 26px;
+    inset-inline-start: calc(clamp(16px, 2.4vw, 24px) + 23px);
+    width: 2px;
+    height: 0;
+  }
+  .gdFlow__rail {
+    gap: clamp(14px, 3vw, 20px);
+  }
+}
+
+/* ============ 8. Why JANUS — connected network (Task GD-54) ============ */
+/* Grid areas: DOM order = core, a(0), b(1), c(2), d(3) — natural reading
+   order in every layout. Desktop (>760): "a core b" / "c core d" (start
+   column a,c = benefits 0,2 — the approved reference arrangement; end
+   column b,d = 1,3, slightly higher). Mobile (≤760): single column with
+   the core first + a 34px inline-start band reserved for the spine. */
+
+.gdWhy__wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "core" "a" "b" "c" "d";
+  row-gap: clamp(14px, 2vw, 22px);
+  padding-inline-start: 34px;
+}
+@media (min-width: 761px) {
+  .gdWhy__wrap {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "a core b"
+      "c core d";
+    column-gap: clamp(28px, 4vw, 64px);
+    row-gap: clamp(16px, 2.2vw, 26px);
+    align-items: start;
+    padding-inline-start: 0;
+  }
+  .gdWhy__core {
+    align-self: center;
+  }
+  /* approved stagger — the start-side column sits slightly lower */
+  .gdWhy__cardA,
+  .gdWhy__cardC {
+    margin-top: clamp(18px, 2.6vw, 32px);
+  }
+}
+
+.gdWhy__cardA { grid-area: a; }
+.gdWhy__cardB { grid-area: b; }
+.gdWhy__cardC { grid-area: c; }
+.gdWhy__cardD { grid-area: d; }
+
+.gdWhy__core {
+  grid-area: core;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 30px);
+  z-index: 2;
+}
+
+/* the logo hub — layout/measurement box only (brand-identity rule: the
+   official transparent logo floats directly on the section background,
+   never on a tile, ring or frame). 210px desktop / 170px mobile. */
+.gdWhy__ring {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .gdWhy__ring {
+    width: 170px;
+    height: 170px;
+    padding: 16px;
+  }
+}
+/* the ORIGINAL approved logo — uniform contain, exact 1199/1312 ratio */
+.gdWhy__logo {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.gdWhy__tag {
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #0b3a78;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+:global(.dark) .gdWhy__tag {
+  color: #aee2ff;
+}
+
+/* the measured SVG layer — pixel space, exactly one path per card */
+.gdWhy__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* stage 1 — draw-in (0.7s, 0.12s stagger via inline transition-delay) */
+.gdWhy__path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0.9;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s, stroke-width 0.3s, filter 0.3s;
+}
+.gdWhy__wrap[data-revealed="1"] .gdWhy__path {
+  stroke-dashoffset: 0;
+}
+/* stage 3 — hover/keyboard highlighting (subtle, professional) */
+.gdWhy__path[data-dim="1"] {
+  opacity: 0.25;
+}
+.gdWhy__path[data-active="1"] {
+  stroke-width: 3.2;
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(32, 207, 255, 0.5));
+}
+
+/* endpoint nodes — solid dot at the card edge, ring node at the logo edge */
+.gdWhy__node {
+  transition: opacity 0.4s;
+}
+.gdWhy__wrap[data-armed="1"] .gdWhy__node {
+  opacity: 0;
+}
+.gdWhy__wrap[data-armed="1"][data-revealed="1"] .gdWhy__node {
+  opacity: 1;
+}
+.gdWhy__nodeDot {
+  fill: #168cff;
+}
+:global(.dark) .gdWhy__nodeDot {
+  fill: #20cfff;
+}
+.gdWhy__nodeRing {
+  fill: #ffffff;
+  stroke: #168cff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px rgba(22, 140, 255, 0.4));
+}
+:global(.dark) .gdWhy__nodeRing {
+  stroke: #20cfff;
+  filter: drop-shadow(0 0 6px rgba(32, 207, 255, 0.5));
+}
+
+/* stage 2 — traveling pulses (driven by rAF; hidden while resting) */
+.gdWhy__pulse {
+  fill: #20cfff;
+  filter: drop-shadow(0 0 6px rgba(32, 207, 255, 0.75));
+}
+:global(.dark) .gdWhy__pulse {
+  fill: #aee2ff;
+  filter: drop-shadow(0 0 7px rgba(32, 207, 255, 0.85));
+}
+
+/* blue→cyan stroke gradient (per-path, logo side → card side) */
+.gdWhy__gradA { stop-color: #0b6fe8; }
+.gdWhy__gradB { stop-color: #20cfff; }
+:global(.dark) .gdWhy__gradA { stop-color: #168cff; }
+:global(.dark) .gdWhy__gradB { stop-color: #20cfff; }
+
+/* cards — existing approved visual identity, new arrangement + entrance */
+.gdWhy__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2.6vw, 26px);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 58, 120, 0.1);
+  box-shadow: 0 22px 56px -36px rgba(7, 26, 51, 0.25);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+:global(.dark) .gdWhy__card {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.12);
+  box-shadow: 0 22px 64px -38px rgba(0, 0, 0, 0.66);
+}
+/* entrance — armed only when JS is present (no-JS keeps cards visible) */
+.gdWhy__wrap[data-armed="1"] .gdWhy__card {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.gdWhy__wrap[data-armed="1"][data-revealed="1"] .gdWhy__card {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gdWhy__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 140, 255, 0.4);
+}
+:global(.dark) .gdWhy__card:hover {
+  border-color: rgba(32, 207, 255, 0.38);
+}
+.gdWhy__card:focus-visible {
+  outline: 2px solid rgba(22, 140, 255, 0.7);
+  outline-offset: 2px;
+}
+:global(.dark) .gdWhy__card:focus-visible {
+  outline-color: rgba(32, 207, 255, 0.75);
+}
+/* stage 2 — the destination card border brightens while its pulse arrives */
+.gdWhy__card[data-arrived="1"] {
+  border-color: rgba(22, 140, 255, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(22, 140, 255, 0.22),
+    0 22px 56px -36px rgba(7, 26, 51, 0.3);
+}
+:global(.dark) .gdWhy__card[data-arrived="1"] {
+  border-color: rgba(32, 207, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(32, 207, 255, 0.2),
+    0 22px 64px -38px rgba(0, 0, 0, 0.66);
+}
+.gdWhy__cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  color: #071a33;
+  margin: 0;
+}
+:global(.dark) .gdWhy__cardTitle {
+  color: #f5f2ea;
+}
+.gdWhy__cardTitle svg {
+  color: #168cff;
+  flex: none;
+}
+:global(.dark) .gdWhy__cardTitle svg {
+  color: #20cfff;
+}
+.gdWhy__cardDesc {
+  color: rgba(7, 26, 51, 0.7);
+  font-size: 0.93rem;
+  line-height: 1.8;
+  margin: 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdWhy__cardDesc {
+  color: rgba(245, 242, 234, 0.7);
+}
+
+/* prefers-reduced-motion — final fully-drawn state, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .gdWhy__path {
+    transition: none;
+    stroke-dashoffset: 0 !important;
+  }
+  .gdWhy__node,
+  .gdWhy__card {
+    transition: none;
+  }
+  .gdWhy__wrap[data-armed="1"] .gdWhy__card {
+    opacity: 1;
+    transform: none;
+  }
+  .gdWhy__wrap[data-armed="1"] .gdWhy__node {
+    opacity: 1;
+  }
+  .gdWhy__pulse {
+    display: none;
+  }
+}
+
+/* ============ 9. FAQ ============ */
+
+.gdFaq__list {
+  max-width: 860px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gdFaq__item {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 58, 120, 0.12);
+  overflow: hidden;
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+:global(.dark) .gdFaq__item {
+  background: linear-gradient(180deg, #0b2c4f 0%, #081f3c 100%);
+  border: 1px solid rgba(124, 200, 255, 0.14);
+}
+.gdFaq__item[data-state="open"] {
+  border-color: rgba(22, 140, 255, 0.45);
+  box-shadow: 0 18px 44px -26px rgba(22, 140, 255, 0.35);
+}
+:global(.dark) .gdFaq__item[data-state="open"] {
+  border-color: rgba(32, 207, 255, 0.4);
+  box-shadow: 0 18px 48px -26px rgba(22, 140, 255, 0.3);
+}
+
+.gdFaq__trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: clamp(16px, 2.2vw, 22px);
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  color: #071a33;
+  text-align: start;
+  cursor: pointer;
+  background: transparent;
+}
+:global(.dark) .gdFaq__trigger {
+  color: #f5f2ea;
+}
+.gdFaq__triggerIcon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #0b3a78;
+  background: rgba(22, 140, 255, 0.08);
+  border: 1px solid rgba(22, 140, 255, 0.22);
+}
+:global(.dark) .gdFaq__triggerIcon {
+  color: #20cfff;
+  background: rgba(32, 207, 255, 0.06);
+  border: 1px solid rgba(124, 200, 255, 0.2);
+}
+/* the built-in AccordionTrigger chevron (direct child) — the shadcn
+   component owns its rotate-180 open state; we only color it. */
+.gdFaq__trigger > svg {
+  flex: none;
+  color: #168cff;
+}
+:global(.dark) .gdFaq__trigger > svg {
+  color: #20cfff;
+}
+
+.gdFaq__answer {
+  padding: 0 clamp(16px, 2.2vw, 22px) clamp(18px, 2.4vw, 24px);
+  padding-inline-start: calc(clamp(16px, 2.2vw, 22px) + 52px);
+  color: rgba(7, 26, 51, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+:global(.dark) .gdFaq__answer {
+  color: rgba(245, 242, 234, 0.72);
+}
+@media (max-width: 639px) {
+  .gdFaq__answer {
+    padding-inline-start: clamp(16px, 2.2vw, 22px);
+  }
+}
+
+/* ============ 10. Final CTA ============ */
+
+.gdCta {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  background:
+    radial-gradient(900px 420px at 50% -18%, rgba(22, 140, 255, 0.16), transparent 62%),
+    linear-gradient(180deg, #fdfcf7 0%, #f5f2ea 100%);
+}
+:global(.dark) .gdCta {
+  background:
+    radial-gradient(900px 460px at 50% -20%, rgba(22, 140, 255, 0.2), transparent 58%),
+    linear-gradient(180deg, #0a2749 0%, #071a33 60%, #050f1f 100%);
+}
+
+.gdCta__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* dual-perspective motif: two overlapping frames (JANUS two faces) */
+.gdCta__motif {
+  position: relative;
+  width: clamp(190px, 24vw, 260px);
+  aspect-ratio: 1.9;
+  margin-bottom: 6px;
+}
+/* (the dual-pane backgrounds were removed — brand-identity rule: the
+   official transparent logo floats directly on the section background) */
+.gdCta__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.gdCta__faceLogo {
+  width: clamp(72px, 9vw, 96px);
+  height: auto;
+}
+
+.gdCta__title {
+  font-family: var(--font-display), var(--fallback-ar), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4.6vw, 3rem);
+  line-height: 1.24;
+  color: #071a33;
+  margin: 0;
+  text-wrap: balance;
+  max-width: 720px;
+}
+:global(.dark) .gdCta__title {
+  color: #f5f2ea;
+}
+.gdCta__desc {
+  color: rgba(7, 26, 51, 0.74);
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  line-height: 1.9;
+  max-width: 580px;
+  margin: 0;
+  text-wrap: pretty;
+}
+:global(.dark) .gdCta__desc {
+  color: rgba(245, 242, 234, 0.76);
+}
+.gdCta__secondary {
+  color: rgba(7, 26, 51, 0.6);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+:global(.dark) .gdCta__secondary {
+  color: rgba(245, 242, 234, 0.62);
+}
+
+/* ============ Reduced motion: freeze every loop ============ */
+@media (prefers-reduced-motion: reduce) {
+  .gdSvc__card,
+  .gdSvc__stage img,
+  .gdPf__item,
+  .gdPf__item img,
+  .gdCaps__tile,
+  .gdFlow__node,
+  .gdWhy__card {
+    transition: none !important;
+    animation: none !important;
+  }
+}

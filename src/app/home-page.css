@@ -1,0 +1,1560 @@
+/* ============================================================================
+ * JANUS homepage — approved complete redesign (2026-11-27).
+ *
+ * FULLY ISOLATED under the `.janus-home` root (brief §3): no selector here
+ * can reach any other route. Base = LIGHT (ice-blue) design; `.dark` block
+ * carries the independently-designed navy overrides. Palette tokens are the
+ * brief's §3 exact values.
+ *
+ * Layout rules honoured (brief §3 «قواعد التصميم»):
+ *   buttons ≥48px · radius 10px · cards 16–18px · content max 1180px
+ *   margins 32px desktop / 18px mobile · light borders, restrained shadows.
+ * ========================================================================== */
+
+/* ------------------------------------------------------------------ tokens */
+
+.janus-home {
+  --jh-bg: #f5faff;
+  --jh-surface: #e9f3ff;
+  --jh-ink: #101f3b;
+  --jh-ink-2: #4b6380;
+  --jh-accent: #0579c8;
+  --jh-accent-2: #0a9adf;
+  --jh-line: #bfd7ee;
+  --jh-on-accent: #ffffff;
+  --jh-card: #ffffff;
+  --jh-hero-scrim: rgba(245, 250, 255, 0.9);
+  --jh-shadow: 0 18px 44px -22px rgba(16, 31, 59, 0.22);
+  --jh-shadow-lg: 0 30px 70px -30px rgba(16, 31, 59, 0.3);
+
+  background: var(--jh-bg);
+  color: var(--jh-ink);
+  font-family: var(--font-sans);
+  position: relative;
+  overflow-x: clip;
+}
+
+.dark .janus-home {
+  --jh-bg: #040c1b;
+  --jh-surface: #09162c;
+  --jh-ink: #f1f7ff;
+  --jh-ink-2: #adbed7;
+  --jh-accent: #51c9ff;
+  --jh-accent-2: #37a9f0;
+  --jh-line: #203758;
+  --jh-on-accent: #04121f;
+  --jh-card: #09162c;
+  --jh-hero-scrim: rgba(4, 12, 27, 0.88);
+  --jh-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.55);
+  --jh-shadow-lg: 0 34px 80px -34px rgba(0, 0, 0, 0.65);
+}
+
+/* -------------------------------------------------------------- container */
+
+.janus-home .jh-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-container {
+    padding-inline: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.janus-home .jh-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.janus-home .jh-btn--primary {
+  overflow: hidden;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0a9adf 0%, var(--jh-accent) 55%, #045fb3 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 14px 30px -14px rgba(5, 121, 200, 0.55);
+}
+
+.dark .janus-home .jh-btn--primary {
+  background: linear-gradient(120deg, #37a9f0 0%, #51c9ff 55%, #1f8fe0 100%);
+  color: #04121f;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 16px 36px -14px rgba(81, 201, 255, 0.45);
+}
+
+.janus-home .jh-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 20px 42px -14px rgba(5, 121, 200, 0.6);
+}
+
+.dark .janus-home .jh-btn--primary:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 22px 48px -14px rgba(81, 201, 255, 0.5);
+}
+
+.janus-home .jh-btn--primary:active {
+  transform: translateY(0);
+}
+
+.janus-home .jh-btn__shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: translateX(-170%) skewX(-18deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.janus-home .jh-btn--primary:hover .jh-btn__shine {
+  transform: translateX(340%) skewX(-18deg);
+}
+
+.janus-home .jh-btn--ghost {
+  color: var(--jh-ink);
+  background: color-mix(in srgb, var(--jh-card) 97%, transparent);
+  border: 2px solid color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line));
+  box-shadow: 0 8px 22px -12px rgba(16, 31, 59, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.janus-home .jh-btn--ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--jh-accent);
+  background: color-mix(in srgb, var(--jh-accent) 12%, transparent);
+}
+
+.janus-home .jh-btn__arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.janus-home .jh-btn:hover .jh-btn__arrow {
+  transform: translateX(0) scale(1.06);
+}
+
+.janus-home .jh-btn__arrow--down {
+  transform: rotate(90deg);
+}
+
+/* focus visibility (brief §8.11) */
+.janus-home a:focus-visible,
+.janus-home button:focus-visible {
+  outline: 2px solid var(--jh-accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* ------------------------------------------------------------ section head */
+
+.janus-home .jh-head {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.janus-home .jh-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.janus-home .jh-head__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--jh-accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.janus-home .jh-head__kicker:lang(ar) {
+  letter-spacing: 0.02em;
+  font-size: 13.5px;
+}
+
+.janus-home .jh-head--center .jh-head__kicker {
+  justify-content: center;
+}
+
+.janus-home .jh-head__kicker-line {
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to left, var(--jh-accent), transparent);
+}
+
+.janus-home .jh-head--center .jh-head__kicker-line {
+  background: linear-gradient(to left, transparent, var(--jh-accent), transparent);
+}
+
+.janus-home .jh-head__title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3.6vw, 36px);
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--jh-ink);
+  text-wrap: balance;
+}
+
+.janus-home .jh-head__desc {
+  margin-top: 14px;
+  font-size: clamp(14.5px, 1.6vw, 16.5px);
+  line-height: 1.85;
+  color: var(--jh-ink-2);
+  max-width: 620px;
+}
+
+.janus-home .jh-head--center .jh-head__desc {
+  margin-inline: auto;
+}
+
+/* light-on-navy variant (global reach band) */
+.janus-home .jh-head--light .jh-head__kicker {
+  color: #7fd8ff;
+}
+
+.dark .janus-home .jh-head--light .jh-head__kicker {
+  color: #51c9ff;
+}
+
+.janus-home .jh-head--light .jh-head__title {
+  color: #f1f7ff;
+}
+
+.janus-home .jh-head--light .jh-head__desc {
+  color: #b9cfe8;
+}
+
+/* -------------------------------------------------------------------- hero */
+
+/* MOBILE (base): the art is an IN-FLOW block at the top and the text sits
+   BELOW it on the page background — never on top of the artwork (brief §1:
+   «الفن أعلى الهيرو والنص أسفله على المساحة الهادئة»). Guaranteed contrast
+   in both themes. Desktop (≥768) switches to the cinematic full-bleed split
+   with the text on the artwork's calm right half. */
+.janus-home .jh-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero {
+    min-height: 660px;
+  }
+}
+
+.janus-home .jh-hero__art {
+  position: relative;
+  z-index: 1;
+  height: clamp(320px, 48vh, 430px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__art {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+}
+
+.janus-home .jh-hero__artin {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-hero__artin {
+    transform: scale(1.08); /* parallax head-room — never reveals edges */
+  }
+}
+
+.janus-home .jh-hero__bg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+}
+
+.janus-home .jh-hero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top; /* mobile: keep the busy artwork zone visible */
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__bg img {
+    object-position: center;
+  }
+}
+
+/* theme split — light art on light, dark art on dark (no flash: both in DOM) */
+.janus-home .jh-hero__bg--dark {
+  display: none;
+}
+
+.dark .janus-home .jh-hero__bg--dark {
+  display: block;
+}
+
+.dark .janus-home .jh-hero__bg--light {
+  display: none;
+}
+
+/* readability scrims — mobile: blend the art block's lower edge into the
+   page bg (text below sits on solid bg) + soften the navbar strip on top.
+   Desktop: a delicate right-side veil behind the text column only — the
+   artwork itself is never veiled (brief §1). */
+.janus-home .jh-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--jh-bg) 42%, transparent) 0%, transparent 13%),
+    linear-gradient(to top, var(--jh-bg) 0%, color-mix(in srgb, var(--jh-bg) 66%, transparent) 14%, transparent 34%);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__scrim {
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--jh-hero-scrim) 97%, transparent) 0%,
+      color-mix(in srgb, var(--jh-hero-scrim) 86%, transparent) 36%,
+      color-mix(in srgb, var(--jh-hero-scrim) 56%, transparent) 64%,
+      transparent 78%
+    );
+  }
+}
+
+.janus-home .jh-hero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 42px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__inner {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding-top: 120px;
+    padding-bottom: 150px; /* keeps CTAs clear of the overlapping pillars */
+  }
+}
+
+/* text block: mobile = full width on the page bg below the art;
+   desktop = the calm RIGHT half in BOTH languages (the supplied art places
+   its device cluster on the left) — physical left auto-margin pins the
+   column to the right regardless of direction */
+.janus-home .jh-hero__content {
+  width: 100%;
+  max-width: 620px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__content {
+    margin-left: auto;
+    width: 50%;
+    max-width: 560px;
+  }
+}
+
+.janus-home .jh-hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--jh-accent);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--jh-bg) 70%, transparent);
+}
+
+.janus-home .jh-hero__kicker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--jh-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--jh-accent) 22%, transparent);
+  flex-shrink: 0;
+}
+
+.janus-home .jh-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5.4vw, 42px);
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--jh-ink);
+  text-wrap: balance;
+}
+
+.janus-home .jh-hero__line {
+  display: block;
+}
+
+.janus-home .jh-hero__line--hl {
+  background: linear-gradient(105deg, #0472c4, #0579c8 55%, #0a9adf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .janus-home .jh-hero__line--hl {
+  background: linear-gradient(105deg, #51c9ff, #7fd8ff 60%, #37a9f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.janus-home .jh-hero__desc {
+  margin-top: 18px;
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--jh-ink-2);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-hero__desc {
+    font-size: 16px;
+  }
+}
+
+.janus-home .jh-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.janus-home .jh-hero__cta .jh-btn {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 419px) {
+  .janus-home .jh-hero__cta .jh-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- pillars */
+
+.janus-home .jh-pillars {
+  position: relative;
+  z-index: 4;
+  margin-top: 22px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-pillars {
+    margin-top: -84px; /* glass row overlaps the hero's calm end */
+  }
+}
+
+.janus-home .jh-pillars__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-pillars__row {
+    gap: 20px;
+  }
+}
+
+.janus-home .jh-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--jh-line);
+  background: var(--jh-card);
+  box-shadow: var(--jh-shadow-lg);
+}
+
+/* dark: lift the glass cards off the deep-navy hero with a lighter
+   surface + accent-tinted border (they overlap dark artwork) */
+.dark .janus-home .jh-pillar {
+  background: linear-gradient(150deg, #0e2140 0%, #0a1830 100%);
+  border-color: #2c4a75;
+  box-shadow:
+    0 22px 54px -26px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(81, 201, 255, 0.06);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-pillar {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: 18px;
+  }
+}
+
+.janus-home .jh-pillar__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: var(--jh-accent);
+  background: color-mix(in srgb, var(--jh-accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--jh-accent) 26%, transparent);
+}
+
+.janus-home .jh-pillar__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.janus-home .jh-pillar__title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--jh-ink);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-pillar__title {
+    font-size: 16.5px;
+  }
+}
+
+.janus-home .jh-pillar__desc {
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--jh-ink-2);
+}
+
+.dark .janus-home .jh-pillar__title {
+  color: #e8f2ff;
+}
+
+.dark .janus-home .jh-pillar__desc {
+  color: #c3d4ea;
+}
+
+@media (min-width: 480px) {
+  .janus-home .jh-pillar__desc {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-pillar__desc {
+    font-size: 14px;
+  }
+}
+
+/* --------------------------------------------------------------- services */
+
+.janus-home .jh-services {
+  padding-block: 96px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-services {
+    padding-block: 122px;
+  }
+}
+
+.janus-home #services {
+  scroll-margin-top: 96px; /* fixed-header clearance for #services jumps */
+}
+
+.janus-home .jh-services__grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-services__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .janus-home .jh-services__grid .jh-svc--wide:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-services__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .janus-home .jh-services__grid .jh-svc {
+    grid-column: span 2;
+  }
+  .janus-home .jh-services__grid .jh-svc--wide {
+    grid-column: span 3;
+  }
+}
+
+.janus-home .jh-svc {
+  height: 100%;
+}
+
+.janus-home .jh-svc__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 18px;
+  border: 1px solid var(--jh-line);
+  background: var(--jh-card);
+  box-shadow: var(--jh-shadow);
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+.janus-home .jh-svc__link:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line));
+  box-shadow: var(--jh-shadow-lg);
+}
+
+.janus-home .jh-svc__art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin: 14px;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--jh-accent) 7%, transparent), transparent 70%),
+    color-mix(in srgb, var(--jh-surface) 65%, transparent);
+  overflow: hidden;
+}
+
+.janus-home .jh-svc--wide .jh-svc__art {
+  aspect-ratio: 16 / 7.2;
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-svc__art {
+    margin: 16px;
+  }
+}
+
+.janus-home .jh-svc__img {
+  object-fit: contain;
+  padding: 18px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* dark: soft studio stage behind the navy 3D artwork — without it the
+   dark-on-dark renders nearly vanish (measured sd 10-23 vs 40+ with it) */
+.dark .janus-home .jh-svc__art {
+  background:
+    radial-gradient(110% 95% at 50% 42%, rgba(158, 208, 255, 0.17), rgba(158, 208, 255, 0.055) 58%, transparent 80%),
+    #0d2040;
+}
+
+.dark .janus-home .jh-why__art {
+  background:
+    radial-gradient(110% 95% at 50% 42%, rgba(158, 208, 255, 0.16), rgba(158, 208, 255, 0.05) 58%, transparent 80%),
+    #0d2040;
+}
+
+.janus-home .jh-svc__link:hover .jh-svc__img {
+  transform: scale(1.05);
+}
+
+.janus-home .jh-svc__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 4px 20px 20px;
+}
+
+.janus-home .jh-svc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.janus-home .jh-svc__idx {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--jh-accent) 75%, var(--jh-ink-2));
+}
+
+.janus-home .jh-svc__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--jh-accent);
+  opacity: 0.9;
+  transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+
+.janus-home .jh-svc__link:hover .jh-svc__go {
+  gap: 10px;
+  opacity: 1;
+}
+
+.janus-home .jh-svc__title {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--jh-ink);
+}
+
+.janus-home .jh-svc__desc {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--jh-ink-2);
+}
+
+/* ------------------------------------------------------------------ about */
+
+.janus-home .jh-about {
+  padding-block: 84px;
+  background:
+    radial-gradient(60% 50% at 85% 10%, color-mix(in srgb, var(--jh-accent) 6%, transparent), transparent 70%),
+    var(--jh-bg);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-about {
+    padding-block: 110px;
+  }
+}
+
+.janus-home .jh-about__grid {
+  display: grid;
+  gap: 44px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-about__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+  }
+}
+
+.janus-home .jh-about__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 33px);
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--jh-ink);
+  text-wrap: balance;
+}
+
+.janus-home .jh-about__desc {
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 2;
+  color: var(--jh-ink-2);
+}
+
+.janus-home .jh-about__cta {
+  margin-top: 30px;
+}
+
+.janus-home .jh-about__artwrap {
+  position: relative;
+}
+
+.janus-home .jh-about__art {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.janus-home .jh-about__img {
+  object-fit: contain;
+}
+
+.janus-home .jh-about__halo {
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 24px;
+  background: radial-gradient(
+    60% 60% at 50% 45%,
+    color-mix(in srgb, var(--jh-accent) 14%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.dark .janus-home .jh-about__art {
+  border-radius: 22px;
+  background:
+    radial-gradient(105% 90% at 50% 44%, rgba(158, 208, 255, 0.14), rgba(158, 208, 255, 0.045) 58%, transparent 80%),
+    #0d2040;
+}
+
+.dark .janus-home .jh-about__halo {
+  background: radial-gradient(
+    60% 60% at 50% 45%,
+    rgba(81, 201, 255, 0.2),
+    transparent 72%
+  );
+}
+
+.janus-home .jh-about__chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--jh-ink);
+  background: color-mix(in srgb, var(--jh-card) 82%, transparent);
+  border: 1px solid var(--jh-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--jh-shadow);
+}
+
+.janus-home .jh-about__chip--a {
+  top: 6%;
+  inset-inline-start: -4%;
+}
+
+.janus-home .jh-about__chip--b {
+  bottom: 10%;
+  inset-inline-end: -3%;
+}
+
+.janus-home .jh-about__chip--c {
+  top: 42%;
+  inset-inline-end: -6%;
+}
+
+@media (max-width: 1023px) {
+  .janus-home .jh-about__chip--a {
+    inset-inline-start: 2%;
+  }
+  .janus-home .jh-about__chip--b {
+    inset-inline-end: 2%;
+  }
+  .janus-home .jh-about__chip--c {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- why janus */
+
+.janus-home .jh-why {
+  padding-block: 84px;
+  background: color-mix(in srgb, var(--jh-surface) 55%, var(--jh-bg));
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why {
+    padding-block: 110px;
+  }
+}
+
+.janus-home .jh-why__grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.janus-home .jh-why__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--jh-line);
+  background: var(--jh-card);
+  box-shadow: var(--jh-shadow);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+}
+
+.janus-home .jh-why__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--jh-shadow-lg);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why__card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .janus-home .jh-why__card--flip {
+    flex-direction: row-reverse;
+  }
+}
+
+.janus-home .jh-why__art {
+  position: relative;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(110% 90% at 50% 20%, color-mix(in srgb, var(--jh-accent) 8%, transparent), transparent 75%),
+    color-mix(in srgb, var(--jh-surface) 60%, transparent);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why__art {
+    width: 190px;
+    height: auto;
+    align-self: stretch;
+    aspect-ratio: auto;
+    border-inline-end: 1px solid color-mix(in srgb, var(--jh-line) 60%, transparent);
+  }
+  .janus-home .jh-why__card--flip .jh-why__art {
+    border-inline-end: none;
+    border-inline-start: 1px solid color-mix(in srgb, var(--jh-line) 60%, transparent);
+  }
+}
+
+.janus-home .jh-why__img {
+  object-fit: contain;
+  padding: 20px;
+}
+
+.janus-home .jh-why__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why__body {
+    padding: 26px 28px;
+  }
+}
+
+.janus-home .jh-why__title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--jh-ink);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-why__title {
+    font-size: 18.5px;
+  }
+}
+
+.janus-home .jh-why__desc {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--jh-ink-2);
+}
+
+/* ----------------------------------------------------------- global reach */
+
+.janus-home .jh-reach {
+  position: relative;
+  padding-block: 90px 100px;
+  background:
+    radial-gradient(70% 60% at 50% 42%, rgba(38, 99, 168, 0.35), transparent 75%),
+    linear-gradient(180deg, #061527 0%, #0a2340 52%, #061527 100%);
+  overflow: clip;
+}
+
+.dark .janus-home .jh-reach {
+  background:
+    radial-gradient(70% 60% at 50% 42%, rgba(23, 74, 128, 0.5), transparent 75%),
+    linear-gradient(180deg, #030a16 0%, #08203a 52%, #030a16 100%);
+}
+
+.janus-home .jh-reach__stage {
+  position: relative;
+  margin-top: 26px;
+  min-height: 400px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-reach__stage {
+    min-height: 480px;
+    margin-top: 10px;
+  }
+}
+
+.janus-home .jh-reach__net {
+  position: absolute;
+  inset: -6% -14%;
+  width: 128%;
+  height: 112%;
+  pointer-events: none;
+}
+
+.janus-home .jh-reach__arc {
+  stroke: #4aa8e8;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 11;
+  stroke-linecap: round;
+  opacity: 0.5;
+  animation: jh-arcflow 10s linear infinite;
+}
+
+.janus-home .jh-reach__arc--soft {
+  opacity: 0.26;
+  stroke-width: 1.1;
+  animation-duration: 14s;
+}
+
+@keyframes jh-arcflow {
+  to {
+    stroke-dashoffset: -150;
+  }
+}
+
+.janus-home .jh-reach__node {
+  fill: #7fd8ff;
+  animation: jh-nodepulse 3.6s ease-in-out infinite;
+}
+
+.janus-home .jh-reach__node--soft {
+  fill: #4aa8e8;
+  animation-duration: 4.8s;
+}
+
+@keyframes jh-nodepulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.janus-home .jh-reach__dot {
+  fill: #aee7ff;
+  filter: drop-shadow(0 0 4px rgba(126, 216, 255, 0.9));
+}
+
+.janus-home .jh-reach__dot--a {
+  offset-path: path("M600 285 C430 120, 250 130, 120 205");
+  animation: jh-dot-a 7s linear infinite;
+}
+
+.janus-home .jh-reach__dot--b {
+  offset-path: path("M600 285 C780 430, 955 445, 1072 385");
+  animation: jh-dot-b 8.5s linear infinite;
+  animation-delay: -3s;
+}
+
+.janus-home .jh-reach__dot--c {
+  offset-path: path("M600 285 C770 120, 950 130, 1080 205");
+  animation: jh-dot-c 6.2s linear infinite;
+  animation-delay: -1.5s;
+}
+
+.janus-home .jh-reach__dot--d {
+  offset-path: path("M600 285 C420 430, 245 445, 128 385");
+  animation: jh-dot-d 9s linear infinite;
+  animation-delay: -5s;
+}
+
+@keyframes jh-dot-a {
+  0% { offset-distance: 0%; opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes jh-dot-b {
+  0% { offset-distance: 0%; opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes jh-dot-c {
+  0% { offset-distance: 0%; opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes jh-dot-d {
+  0% { offset-distance: 0%; opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.janus-home .jh-reach__globe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(78vw, 520px);
+  aspect-ratio: 3 / 2;
+  will-change: transform;
+}
+
+.janus-home .jh-reach__img {
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+
+.janus-home .jh-reach__glow {
+  position: absolute;
+  inset: 12% 16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(81, 201, 255, 0.3),
+    rgba(81, 201, 255, 0.08) 55%,
+    transparent 75%
+  );
+  animation: jh-glowbreathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes jh-glowbreathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.janus-home .jh-reach__ring--orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  aspect-ratio: 1;
+  margin: -44% 0 0 -44%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(127, 216, 255, 0.4);
+  transform: rotateX(72deg);
+  animation: jh-orbit 30s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes jh-orbit {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+/* ----------------------------------------------------------- testimonials */
+
+.janus-home .jh-testi {
+  padding-block: 84px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-testi {
+    padding-block: 110px;
+  }
+}
+
+.janus-home .jh-testi__viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.janus-home .jh-testi__viewport:active {
+  cursor: grabbing;
+}
+
+.janus-home .jh-testi__track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.janus-home .jh-testi__card {
+  flex: 0 0 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid var(--jh-line);
+  background: var(--jh-card);
+  box-shadow: var(--jh-shadow);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-testi__card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-testi__card {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+
+.janus-home .jh-testi__quote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--jh-ink);
+}
+
+.janus-home .jh-testi__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.janus-home .jh-testi__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.janus-home .jh-testi__avatar--ph {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--jh-accent) 16%, transparent);
+  color: var(--jh-accent);
+  font-weight: 800;
+}
+
+.janus-home .jh-testi__name {
+  display: block;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--jh-ink);
+}
+
+.janus-home .jh-testi__role {
+  display: block;
+  font-size: 12.5px;
+  color: var(--jh-ink-2);
+}
+
+.janus-home .jh-testi__controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.janus-home .jh-testi__ctrl {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--jh-line);
+  background: var(--jh-card);
+  color: var(--jh-ink);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.janus-home .jh-testi__ctrl:hover:not(:disabled) {
+  border-color: var(--jh-accent);
+  color: var(--jh-accent);
+  transform: translateY(-2px);
+}
+
+.janus-home .jh-testi__ctrl:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- process */
+
+.janus-home .jh-process {
+  padding-block: 84px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-process {
+    padding-block: 110px;
+  }
+}
+
+.janus-home .jh-process__path {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-process__path {
+    display: block;
+    max-width: 1020px;
+    margin: 6px auto 34px;
+  }
+}
+
+.janus-home .jh-process__pathimg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.janus-home .jh-process__steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 26px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-process__steps {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  /* thin connector through the number chips (RTL: right → left) */
+  .janus-home .jh-process__steps::before {
+    content: "";
+    position: absolute;
+    top: 19px;
+    inset-inline: 34px;
+    height: 1px;
+    background: linear-gradient(
+      to left,
+      transparent,
+      color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line)) 18%,
+      color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line)) 82%,
+      transparent
+    );
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* vertical spine on mobile */
+  .janus-home .jh-process__steps::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    inset-inline-start: 19px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line)) 12%,
+      color-mix(in srgb, var(--jh-accent) 55%, var(--jh-line)) 88%,
+      transparent
+    );
+  }
+}
+
+.janus-home .jh-step {
+  position: relative;
+  padding-inline-start: 0;
+}
+
+@media (max-width: 767.98px) {
+  .janus-home .jh-step {
+    padding-inline-start: 56px;
+  }
+}
+
+.janus-home .jh-step__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--jh-accent);
+  background: var(--jh-card);
+  border: 1.5px solid color-mix(in srgb, var(--jh-accent) 45%, var(--jh-line));
+  box-shadow: 0 0 0 5px var(--jh-bg);
+}
+
+@media (max-width: 767.98px) {
+  .janus-home .jh-step__num {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    margin-bottom: 0;
+  }
+}
+
+.janus-home .jh-step__title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--jh-ink);
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-step__title {
+    font-size: 15px;
+  }
+}
+
+.janus-home .jh-step__desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--jh-ink-2);
+}
+
+/* -------------------------------------------------------------------- cta */
+
+.janus-home .jh-cta {
+  padding-block: 40px 96px;
+}
+
+@media (min-width: 768px) {
+  .janus-home .jh-cta {
+    padding-block: 56px 120px;
+  }
+}
+
+.janus-home .jh-cta__card {
+  position: relative;
+  display: grid;
+  gap: 30px;
+  padding: 36px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--jh-line);
+  background:
+    radial-gradient(65% 80% at 12% 8%, color-mix(in srgb, var(--jh-accent) 10%, transparent), transparent 70%),
+    linear-gradient(135deg, #eaf4ff 0%, #f7fbff 60%, #e9f3ff 100%);
+  box-shadow: var(--jh-shadow-lg);
+  overflow: hidden;
+}
+
+.dark .janus-home .jh-cta__card {
+  background:
+    radial-gradient(65% 80% at 88% 8%, rgba(81, 201, 255, 0.14), transparent 70%),
+    linear-gradient(135deg, #0a1f3d 0%, #09162c 58%, #0d2b52 100%);
+}
+
+@media (min-width: 1024px) {
+  .janus-home .jh-cta__card {
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 60px;
+  }
+}
+
+.janus-home .jh-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.34;
+  color: var(--jh-ink);
+  text-wrap: balance;
+}
+
+.janus-home .jh-cta__desc {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--jh-ink-2);
+  max-width: 480px;
+}
+
+.janus-home .jh-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.janus-home .jh-cta__art {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.janus-home .jh-cta__img {
+  object-fit: contain;
+}
+
+.janus-home .jh-cta__halo {
+  position: absolute;
+  inset: 10% 6%;
+  border-radius: 24px;
+  background: radial-gradient(
+    55% 55% at 50% 50%,
+    color-mix(in srgb, var(--jh-accent) 16%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ blend */
+
+/* Gentle bridge from the homepage palette into the global footer
+   background — keeps the untouched site footer visually continuous. */
+.janus-home .jh-blend {
+  height: 110px;
+  background: linear-gradient(to bottom, var(--jh-bg), var(--background));
+}
+
+/* --------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .janus-home *,
+  .janus-home *::before,
+  .janus-home *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* travelling dots make no sense frozen mid-path — hide, keep the rest */
+  .janus-home .jh-reach__dot {
+    display: none;
+  }
+}

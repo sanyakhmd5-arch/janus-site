@@ -1,0 +1,192 @@
+/* ============================================================
+   JANUS cinematic service hero — shared visual layers used ONLY
+   by the three enhanced service pages (mobile-app-development,
+   web-development, digital-systems). Everything is scoped under
+   .svc-cine* so no other page or shared style is affected.
+
+   Theme switching uses the site's .dark class + display toggles
+   (same convention as the approved packages hero): only the
+   matching background asset is ever fetched, and the correct
+   image is present on the first render — no wrong-theme flash.
+   ============================================================ */
+
+/* ── background image layers — desktop only (> 768px, spec §5) ── */
+.svc-cine__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: left center;
+}
+
+/* asset URLs live in this stylesheet (not inline styles) so the browser
+   only ever fetches the layer that is actually displayed — the matching
+   theme asset on the very first render, and nothing at all on mobile. */
+.svc-cine__bg--light {
+  display: block;
+}
+.dark .svc-cine__bg--light {
+  display: none;
+}
+.svc-cine__bg--dark {
+  display: none;
+}
+.dark .svc-cine__bg--dark {
+  display: block;
+}
+
+.svc-cine__bg--mad-light {
+  background-image: url("/images/services/mobile-app-development/hero-light.webp");
+}
+.svc-cine__bg--mad-dark {
+  background-image: url("/images/services/mobile-app-development/hero-dark.webp");
+}
+.svc-cine__bg--wd-light {
+  background-image: url("/images/services/web-development/hero-light.webp");
+}
+.svc-cine__bg--wd-dark {
+  background-image: url("/images/services/web-development/hero-dark.webp");
+}
+.svc-cine__bg--ds-light {
+  background-image: url("/images/services/digital-systems/hero-light.webp");
+}
+.svc-cine__bg--ds-dark {
+  background-image: url("/images/services/digital-systems/hero-dark.webp");
+}
+
+/* Mobile (≤ 768px, spec §6): no desktop background — the transparent
+   foreground PNG sits directly over the normal page background in
+   both themes. The selectors match the theme-toggle specificity so
+   the layers stay hidden on small viewports in BOTH themes. */
+@media (max-width: 768px) {
+  .svc-cine__bg,
+  .dark .svc-cine__bg--dark,
+  .dark .svc-cine__bg--light {
+    display: none;
+  }
+}
+
+/* ── bottom blend: melts the background image into the existing page
+   background without washing out the floating artwork (spec §5) ── */
+.svc-cine__blend {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: clamp(88px, 15vh, 168px);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(239, 234, 221, 0.62) 58%,
+    #efeadd 100%
+  );
+}
+.dark .svc-cine__blend {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(7, 26, 51, 0.7) 58%,
+    #071a33 100%
+  );
+}
+@media (max-width: 768px) {
+  .svc-cine__bg,
+  .dark .svc-cine__bg--dark,
+  .dark .svc-cine__bg--light,
+  .svc-cine__blend {
+    display: none;
+  }
+}
+
+/* ── text physically RIGHT in both languages (desktop) — the artwork is
+   baked into the LEFT half of the supplied background assets, so the
+   calm right half must host the copy (same physical-sides convention
+   as the approved packages page hero). Arabic is already RTL; English
+   gets the mirrored cell order while its column keeps LTR rendering. ── */
+@media (min-width: 1024px) {
+  .svc-cine-grid {
+    direction: rtl;
+  }
+  html[dir="ltr"] .svc-cine-grid > .svc-cine-copy {
+    direction: ltr;
+    text-align: left;
+  }
+}
+
+/* ── transparent foreground artwork (spec §5/§6) ── */
+.svc-cine__art {
+  margin: 1.75rem auto 0;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svc-cine__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Desktop (≥ 1024px): the artwork floats over the LEFT side of the hero —
+   physical left in both languages — as a separate foreground layer with
+   object-fit: contain behaviour (never stretched or cropped). */
+@media (min-width: 1024px) {
+  .svc-cine__art {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--svc-art-w, 55%);
+    max-width: none;
+    margin: 0;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .svc-cine__img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+/* ── description legibility (audit §3.4) — a subtle, LOCALIZED scrim
+   behind the copy column only, so the paragraph never competes with
+   the device artwork on Web Development and Mobile Apps. It fades in
+   only on desktop (where the background artwork sits behind the grid)
+   and stays far subtler than an opaque overlay: the artwork remains
+   fully visible, only the text band gets a quiet backdrop. ── */
+@media (min-width: 1024px) {
+  .svc-cine-copy {
+    position: relative;
+  }
+  .svc-cine-copy::before {
+    content: "";
+    position: absolute;
+    inset: -6% -8% -6% -14%;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 18px;
+    background: linear-gradient(
+      to left,
+      rgba(247, 244, 236, 0.6) 0%,
+      rgba(247, 244, 236, 0.32) 62%,
+      transparent 100%
+    );
+  }
+  .dark .svc-cine-copy::before {
+    background: linear-gradient(
+      to left,
+      rgba(7, 26, 51, 0.62) 0%,
+      rgba(7, 26, 51, 0.34) 62%,
+      transparent 100%
+    );
+  }
+}
+
+/* (Audit §3.3 — the hero credit now lives in the shared footer;
+   the old .svc-cine__credit rules were removed with the element.) */

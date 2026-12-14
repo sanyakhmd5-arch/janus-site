@@ -1,0 +1,861 @@
+/* =====================================================================
+   JANUS — /about redesign (About hub page only)
+   Isolated under the `.janus-about` root. No global selectors.
+   Palette (spec):
+     Dark : bg #04101e · surface #0b1d30 · ink #f1f8ff · ink2 #b0c1d5
+            line #24415e · accent (cyan) #41cded
+     Light: bg #f5f9ff · surface #ffffff · ink #092641 · ink2 #536a82
+            line #d4e2ef · accent (blue) #007ba8
+   ===================================================================== */
+
+.root {
+  /* light defaults */
+  --jab-bg: #f5f9ff;
+  --jab-surface: #ffffff;
+  --jab-surface-2: #eef5fc;
+  --jab-ink: #092641;
+  --jab-ink-2: #536a82;
+  --jab-line: #d4e2ef;
+  --jab-accent: #007ba8;
+  --jab-accent-ink: #ffffff;
+  --jab-accent-soft: rgba(0, 123, 168, 0.09);
+  --jab-shadow: 0 18px 44px -26px rgba(9, 38, 65, 0.28);
+
+  position: relative;
+  background: var(--jab-bg);
+  color: var(--jab-ink);
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  overflow-x: clip;
+}
+
+:global(.dark) .root {
+  --jab-bg: #04101e;
+  --jab-surface: #0b1d30;
+  --jab-surface-2: #0e2440;
+  --jab-ink: #f1f8ff;
+  --jab-ink-2: #b0c1d5;
+  --jab-line: #24415e;
+  --jab-accent: #41cded;
+  --jab-accent-ink: #04101e;
+  --jab-accent-soft: rgba(65, 205, 237, 0.09);
+  --jab-shadow: 0 22px 50px -28px rgba(0, 0, 0, 0.6);
+}
+
+/* shared focus ring (visible keyboard states) */
+.root :focus-visible {
+  outline: 2px solid var(--jab-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- shared section primitives ---------- */
+.sectionHead {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jab-accent);
+}
+.kicker:lang(ar) {
+  letter-spacing: 0.04em;
+  font-size: 13px;
+}
+.kicker::before {
+  content: "";
+  inline-size: 26px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--jab-accent));
+}
+.kicker::after {
+  content: "";
+  inline-size: 26px;
+  block-size: 1px;
+  background: linear-gradient(90deg, var(--jab-accent), transparent);
+}
+
+.h2 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  line-height: 1.5;
+  color: var(--jab-ink);
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+.h2:lang(en) {
+  line-height: 1.3;
+}
+
+.sectionIntro {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 2;
+  color: var(--jab-ink-2);
+  text-wrap: pretty;
+}
+.sectionIntro:lang(en) {
+  line-height: 1.75;
+}
+
+/* =====================================================================
+   1 — HERO
+   Desktop ≥768: full-bleed cinematic image (artwork LEFT / calm RIGHT),
+   text column on the start (right) side inside the calm zone.
+   Mobile <768: text first on the theme background, then the dedicated
+   vertical artwork beneath it (in-flow, natural ratio, faces intact).
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  background: var(--jab-bg);
+  padding-top: 88px;
+}
+
+/* hero media — ONE <picture> per theme. Desktop ≥768: absolute full-bleed
+   cover (artwork LEFT / calm RIGHT). Mobile <768: in-flow block BELOW the
+   text (flex order 3) at the natural vertical ratio — faces fully visible. */
+.heroMedia {
+  position: relative;
+  order: 3;
+  z-index: 0;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-top: 10px;
+}
+.heroMedia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1122 / 1402;
+  object-fit: contain;
+}
+@media (min-width: 768px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    padding-top: 108px;
+    padding-bottom: 64px;
+    min-height: 660px;
+  }
+  .heroMedia {
+    position: absolute;
+    inset: 0;
+    order: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .heroMedia img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* bottom blend — subtle gradient into the next section (desktop only) */
+.heroBlend {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 120px;
+  pointer-events: none;
+  display: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--jab-bg) 42%, transparent) 55%,
+    var(--jab-bg) 100%
+  );
+}
+@media (min-width: 768px) {
+  .heroBlend {
+    display: block;
+  }
+}
+
+/* gentle readability wash — kept minimal (spec: no layer that floods the
+   artwork). Dark: soft veil behind the text side only. Light: none.
+   Desktop only — on mobile the text sits on the theme background. */
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+}
+@media (min-width: 768px) {
+  :global(.dark) .heroScrim {
+    display: block;
+    background: linear-gradient(
+      to left in oklab,
+      rgba(4, 16, 30, 0.62) 0%,
+      rgba(4, 16, 30, 0.28) 42%,
+      transparent 70%
+    );
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  :global(.dark) .heroScrim {
+    background: linear-gradient(
+      to left in oklab,
+      rgba(4, 16, 30, 0.7) 0%,
+      rgba(4, 16, 30, 0.36) 46%,
+      transparent 72%
+    );
+  }
+}
+
+/* ambient light drift — very subtle, desktop only, reduced-motion safe */
+.heroAmbient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: none;
+  background: radial-gradient(
+    620px 300px at 18% 12%,
+    var(--jab-accent-soft),
+    transparent 70%
+  );
+  animation: heroAmbientDrift 14s ease-in-out infinite alternate;
+}
+@media (min-width: 768px) {
+  .heroAmbient {
+    display: block;
+  }
+}
+@keyframes heroAmbientDrift {
+  from {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroAmbient {
+    animation: none;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 640px) {
+  .heroInner {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .heroInner {
+    padding-inline: 48px;
+  }
+}
+
+.heroText {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+/* EN: push the text to the same right-hand calm zone (artwork is not
+   language-mirrored) */
+:global([dir="ltr"]) .heroText {
+  margin-inline-start: auto;
+}
+
+.heroKicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--jab-accent);
+}
+:global(.dark) .heroKicker {
+  color: #41cded;
+}
+.heroKicker::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 10px;
+  width: 30px;
+  height: 1px;
+  background: var(--jab-accent);
+}
+
+.heroTitle {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4.6vw, 2.6rem);
+  line-height: 1.55;
+  margin: 16px 0 0;
+  color: var(--jab-ink);
+  text-wrap: balance;
+}
+:global(.dark) .heroTitle {
+  color: #ffffff;
+  text-shadow: 0 1px 22px rgba(4, 12, 26, 0.45);
+}
+.heroTitle:lang(en) {
+  font-size: clamp(1.6rem, 3.6vw, 2.45rem);
+  line-height: 1.32;
+}
+.heroTitle .hl {
+  color: var(--jab-accent);
+}
+:global(.dark) .heroTitle .hl {
+  background: linear-gradient(105deg, #7cd8ff 0%, #41cded 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroDesc {
+  margin: 18px 0 0;
+  max-width: 460px;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  line-height: 2;
+  color: var(--jab-ink-2);
+  text-wrap: pretty;
+}
+:global(.dark) .heroDesc {
+  color: #c7d6ea;
+  text-shadow: 0 1px 16px rgba(4, 12, 26, 0.4);
+}
+.heroDesc:lang(en) {
+  line-height: 1.8;
+}
+
+.heroCta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* mobile in-flow artwork was merged into .heroMedia (single <picture>
+   per theme repositioned via CSS order) — see section 1 above. */
+
+/* =====================================================================
+   2 — STORY / MISSION / GOALS navigation cards
+   Desktop: three equal columns. Mobile: full-width stacked rows with a
+   ~110px image. Whole card is the link.
+   ===================================================================== */
+
+.navSection {
+  position: relative;
+  z-index: 2;
+  padding: 40px 0 8px;
+}
+@media (min-width: 768px) {
+  .navSection {
+    padding: 56px 0 16px;
+  }
+}
+
+.navGrid {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1024px) {
+  .navGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.navCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--jab-line);
+  border-radius: 16px;
+  background: var(--jab-surface);
+  box-shadow: var(--jab-shadow);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  min-width: 0;
+}
+.navCard:hover {
+  border-color: color-mix(in srgb, var(--jab-accent) 55%, var(--jab-line));
+  transform: translateY(-3px);
+}
+
+.navCard__fig {
+  display: grid;
+  place-items: center;
+  height: 148px;
+  padding: 8px;
+}
+.navCard__fig img {
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+.navCard__title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--jab-ink);
+  margin: 6px 0 0;
+}
+.navCard__desc {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--jab-ink-2);
+}
+.navCard__desc:lang(en) {
+  line-height: 1.6;
+}
+
+.navCard__arrow {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jab-accent);
+}
+.navCard__arrow svg {
+  transition: transform 0.35s ease;
+}
+.navCard:hover .navCard__arrow svg {
+  transform: translateX(-5px);
+}
+:global([dir="ltr"]) .navCard__arrow svg {
+  transform: scaleX(-1);
+}
+:global([dir="ltr"]) .navCard:hover .navCard__arrow svg {
+  transform: scaleX(-1) translateX(-5px);
+}
+
+/* mobile stacked row layout */
+@media (max-width: 1023px) {
+  .navCard {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .navCard__fig {
+    flex: 0 0 110px;
+    height: 110px;
+    width: 110px;
+    padding: 4px;
+  }
+  .navCard__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .navCard__title {
+    font-size: 16.5px;
+    margin: 0;
+  }
+  .navCard__desc {
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+  .navCard__arrow {
+    margin: 0;
+    padding: 10px;
+    align-self: center;
+  }
+}
+
+/* =====================================================================
+   3 — WHO IS JANUS (id="who") — editorial two columns
+   Desktop: text (start/right) + image (end/left). Mobile: text, image.
+   ===================================================================== */
+
+.who {
+  padding: 72px 0;
+  scroll-margin-top: 104px;
+}
+@media (min-width: 768px) {
+  .who {
+    padding: 104px 0;
+  }
+}
+
+.whoGrid {
+  display: grid;
+  gap: 44px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .whoGrid {
+    grid-template-columns: 1.02fr 1fr;
+    gap: 72px;
+  }
+}
+
+.whoText {
+  min-width: 0;
+}
+
+.whoTitle {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  line-height: 1.55;
+  color: var(--jab-ink);
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+.whoTitle:lang(en) {
+  line-height: 1.35;
+}
+
+.whoDesc {
+  margin: 18px 0 0;
+  font-size: 15.5px;
+  line-height: 2.1;
+  color: var(--jab-ink-2);
+  text-wrap: pretty;
+}
+.whoDesc:lang(en) {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.whoRule {
+  display: block;
+  margin-top: 26px;
+  height: 1px;
+  width: 84px;
+  background: linear-gradient(
+    90deg,
+    var(--jab-accent),
+    color-mix(in srgb, var(--jab-accent) 20%, transparent)
+  );
+}
+
+.whoFig {
+  min-width: 0;
+}
+.whoFig img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =====================================================================
+   4 — PHILOSOPHY — two perspectives around the sculpture
+   Desktop: [your perspective] [sculpture] [audience perspective]
+   Mobile: sculpture first, then the two perspectives (2-col, 1-col ≤400px)
+   ===================================================================== */
+
+.philosophy {
+  padding: 72px 0;
+  border-top: 1px solid var(--jab-line);
+}
+@media (min-width: 768px) {
+  .philosophy {
+    padding: 104px 0;
+  }
+}
+
+.philoGrid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+/* sculpture column — spans both columns on the first row (mobile-first) */
+.philoCol {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+}
+@media (max-width: 419px) {
+  .philoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .philoGrid {
+    /* desktop: [your perspective] [sculpture] [audience perspective] —
+       DOM order side→figure→side maps to RTL right→center→left */
+    grid-template-columns: 1fr minmax(300px, 400px) 1fr;
+    align-items: center;
+    gap: 40px;
+    margin-top: 56px;
+  }
+  .philoCol {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.philoFigure {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 380px;
+}
+.philoFigure img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+/* small circular HTML plus symbol — near the sculpture bottom, never
+   baked into the image */
+.philoPlus {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 2;
+  inline-size: 46px;
+  block-size: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--jab-accent) 60%, var(--jab-line));
+  background: var(--jab-surface);
+  color: var(--jab-accent);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: var(--jab-shadow);
+}
+
+/* each perspective area carries a subtle top-border separator (no glowing
+   boxes); on mobile they sit side-by-side under the sculpture */
+.philoSide {
+  border-top: 1px solid var(--jab-line);
+  padding-top: 20px;
+  min-width: 0;
+}
+.philoSideTag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--jab-accent);
+}
+.philoSideTag:lang(ar) {
+  letter-spacing: 0.03em;
+}
+.philoSideTitle {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--jab-ink);
+  margin: 10px 0 0;
+}
+.philoSideDesc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--jab-ink-2);
+  text-wrap: pretty;
+}
+.philoSideDesc:lang(en) {
+  line-height: 1.7;
+}
+
+/* =====================================================================
+   5 — THREE PILLARS — Tech / Marketing / Creativity
+   ===================================================================== */
+
+.pillars {
+  padding: 72px 0;
+  border-top: 1px solid var(--jab-line);
+}
+@media (min-width: 768px) {
+  .pillars {
+    padding: 104px 0;
+  }
+}
+
+.pillarsGrid {
+  margin-top: 48px;
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .pillarsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.pillarCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px;
+  border: 1px solid var(--jab-line);
+  border-radius: 18px;
+  background: var(--jab-surface);
+  box-shadow: var(--jab-shadow);
+  min-width: 0;
+}
+
+.pillarCard__fig {
+  display: grid;
+  place-items: center;
+  height: 118px;
+}
+.pillarCard__fig img {
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+.pillarCard__title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--jab-ink);
+  margin: 14px 0 0;
+  text-align: center;
+}
+.pillarCard__desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--jab-ink-2);
+  text-align: center;
+  text-wrap: pretty;
+}
+.pillarCard__desc:lang(en) {
+  line-height: 1.65;
+}
+
+/* =====================================================================
+   7 — FINAL CTA — calm spacious closer, 24px radius
+   Desktop: text (start) + portal image (end). Mobile: text → buttons →
+   image (DOM order already matches).
+   ===================================================================== */
+
+.cta {
+  padding: 40px 0 96px;
+}
+@media (min-width: 768px) {
+  .cta {
+    padding: 56px 0 120px;
+  }
+}
+
+.ctaBox {
+  position: relative;
+  border: 1px solid var(--jab-line);
+  border-radius: 24px;
+  background: var(--jab-surface);
+  box-shadow: var(--jab-shadow);
+  overflow: hidden;
+  padding: 44px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+@media (min-width: 768px) {
+  .ctaBox {
+    padding: 64px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 64px;
+  }
+}
+/* soft interior wash — restrained, theme-aware */
+.ctaBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    75% 90% at 100% 0%,
+    var(--jab-accent-soft),
+    transparent 62%
+  );
+}
+
+.ctaText {
+  position: relative;
+  min-width: 0;
+}
+
+.ctaTitle {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.55;
+  color: var(--jab-ink);
+  margin: 14px 0 0;
+  text-wrap: balance;
+}
+.ctaTitle:lang(en) {
+  line-height: 1.35;
+}
+
+.ctaDesc {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 2.05;
+  color: var(--jab-ink-2);
+  text-wrap: pretty;
+}
+.ctaDesc:lang(en) {
+  line-height: 1.8;
+}
+
+.ctaBtns {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.ctaFig {
+  position: relative;
+  min-width: 0;
+}
+.ctaFig img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,227 @@
+// JANUS — Prisma schema.
+//
+// Public site + /admin dashboard. Phase 0 (staged admin spec §2):
+// users, sessions, audit_log, site_settings carry the full specified
+// field set (roles admin|editor|viewer, hashed session tokens, DB-level
+// login lockout, salted IP hashes, JSON diff in the audit log).
+// SQLite keeps the deployment self-contained (the database available
+// in this builder); PostgreSQL remains the preferred target for
+// production — the schema is portable.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/* ── Auth (Phase 0 spec §2) ───────────────────────────────────────── */
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  /* bcrypt (cost 12) — never plaintext, never logged. */
+  passwordHash String
+  /* admin | editor | viewer (enforced by lib/authz.ts) */
+  role         String    @default("viewer")
+  /* Deactivated users lose access immediately (sessions are rejected). */
+  isActive           Boolean   @default(true)
+  failedAttempts     Int       @default(0)
+  lockedUntil        DateTime?
+  lastLoginAt        DateTime?
+  /* Forces a password change after first login / admin reset. */
+  mustChangePassword Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  sessions           Session[]
+  auditLogs          AuditLog[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  /* SHA-256 of the 32-byte random token. The raw token exists ONLY in
+     the httpOnly cookie — a DB leak cannot be replayed as a session. */
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /* Salted hash of the client IP (privacy minimization, spec §3) —
+     never a raw address. */
+  ip        String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  /* e.g. "user.login", "lead.update" — never logs secrets. */
+  action    String
+  entity    String
+  entityId  String?
+  detail    String?
+  /* JSON-encoded diff of the change ({"field": [before, after]}). */
+  diff      String?
+  /* Salted hash of the actor IP — never a raw address. */
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([action])
+  @@map("audit_log")
+}
+
+/* ── Site settings (spec §2 site_settings: key unique, value json) ── */
+/* SQLite has no native JSON column type — values are stored as JSON
+   strings and parsed at the data-layer boundary. */
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+/* ── Leads (spec §2 `leads` — Phase 1) ────────────────────────────── */
+/* Field mapping notes (existing public form → spec model):
+   · message        ← form `details`
+   · serviceSlug    ← validated slug of SERVICE_OPTIONS (spec service_id?:
+                      the slug IS the join key of ServiceRecord, kept loose
+                      so a hidden service never breaks an old lead)
+   · packageLabel   ← verbatim package context sent by /packages CTAs
+                      (spec package_id?: no stable id crosses the public
+                      boundary, the label is what the visitor chose)
+   · source         ← contact_form | package_button | whatsapp
+   · soft delete    ← deletedAt (restore keeps the row and its events) */
+
+model Lead {
+  id String @id @default(cuid())
+  name String
+  email String
+  phone String?
+  company String?
+  message String
+  serviceSlug String?
+  packageLabel String?
+  source String @default("contact_form")
+  /* Full URL of the submitting page (pathname + query). */
+  pageUrl String?
+  /* Visitor's interface language (ar | en) — replies should match. */
+  lang String @default("ar")
+  /* new | in_progress | replied | closed */
+  status String @default("new")
+  internalNotes String?
+  assignedTo String?
+  utmSource String?
+  utmMedium String?
+  utmCampaign String?
+  /* Salted hash (site-settings salt) — never a raw IP. */
+  ipHash String?
+  /* Soft delete: row stays recoverable from the trash view. */
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events LeadEvent[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([deletedAt])
+  @@map("leads")
+}
+
+/* Timeline of everything the team did with a lead (spec §2 lead_events):
+   status_change {from,to} · note {text} · reply {channel,target}. */
+
+model LeadEvent {
+  id String @id @default(cuid())
+  leadId String
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  userId String?
+  /* status_change | note | reply */
+  type String
+  /* JSON payload — never secrets. */
+  payload String?
+  createdAt DateTime @default(now())
+
+  @@index([leadId, createdAt])
+  @@map("lead_events")
+}
+
+/* ── Catalog management (services + packages; Phase 2 scope) ──────── */
+
+model ServiceRecord {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  num       String
+  nameAr    String
+  nameEn    String
+  taglineAr String
+  taglineEn String
+  icon      String?
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model PackageCategoryRecord {
+  id        String           @id @default(cuid())
+  slug      String           @unique
+  nameAr    String
+  nameEn    String
+  visible   Boolean          @default(true)
+  sortOrder Int              @default(0)
+  updatedAt DateTime         @updatedAt
+  packages  PackageRecord[]
+}
+
+model PackageRecord {
+  id           String                @id @default(cuid())
+  slug         String                @unique
+  categorySlug String
+  category     PackageCategoryRecord @relation(fields: [categorySlug], references: [slug], onDelete: Cascade)
+  /* launch | growth | scale */
+  level        String
+  nameAr       String
+  nameEn       String
+  /* Optional pricing — hidden on the public site while empty. */
+  price        String?
+  visible      Boolean               @default(true)
+  sortOrder    Int                   @default(0)
+  updatedAt    DateTime              @updatedAt
+
+  @@index([categorySlug])
+}
+
+/* ── Content overrides (videos, FAQs, page text; Phase 4 scope) ───── */
+
+model ContentItem {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/* ── First-party analytics (no external provider, no PII) ─────────── */
+
+model PageEvent {
+  id        String   @id @default(cuid())
+  path      String
+  type      String   @default("pageview")
+  referrer  String?
+  /* desktop | mobile | tablet | unknown */
+  device    String   @default("unknown")
+  createdAt DateTime @default(now())
+
+  @@index([path, createdAt])
+  @@index([createdAt])
+}

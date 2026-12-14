@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+db/*.db
+db/*.db-journal
+*.log
+.DS_Store
+
+# Next.js / tooling build output and caches
+/.next/
+/out/
+/build
+/dist
+.vercel
+.turbo
+*.tsbuildinfo
+next-env.d.ts

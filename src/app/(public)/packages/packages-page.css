@@ -1,0 +1,2970 @@
+/* ============================================================================
+ * JANUS /packages — premium redesign (owner brief, 2026-11-28).
+ *
+ * FULLY ISOLATED under the `.janus-packages` root: no selector here can
+ * reach any other route. RTL-first with logical properties; the few
+ * physical placements the brief demands (hero text physically right,
+ * section artwork physically left) use explicit html[dir] overrides.
+ *
+ * Theme: page tokens below + the site's `.dark` class (next-themes).
+ * Hero art is theme- AND viewport-split via CSS backgrounds, so only the
+ * matching asset is ever fetched and there is no wrong-theme flash.
+ * ========================================================================== */
+
+.janus-packages {
+  /* ---- light theme (secondary experience) ---- */
+  --pk-bg: #f5f2ea;
+  --pk-surface: #ffffff;
+  --pk-surface-2: #fbf9f4;
+  --pk-text: #092641;
+  --pk-muted: #536a82;
+  --pk-border: #d7e0e8;
+  --pk-accent: #007ba8;
+  --pk-accent-ink: #ffffff;
+  --pk-accent-soft: rgba(0, 123, 168, 0.09);
+  --pk-accent-line: rgba(0, 123, 168, 0.28);
+  --pk-grad-a: #007ba8;
+  --pk-grad-b: #0b3a78;
+  --pk-shadow: 0 22px 55px -30px rgba(9, 38, 65, 0.28);
+  --pk-shadow-soft: 0 12px 34px -22px rgba(9, 38, 65, 0.22);
+  --pk-strip-bg: rgba(255, 255, 255, 0.82);
+  --pk-hero-veil: rgba(245, 242, 234, 0.66);
+
+  position: relative;
+  overflow-x: clip;
+  background: var(--pk-bg);
+  color: var(--pk-text);
+  font-size: 15px;
+  line-height: 1.9;
+  /* mobile: keep clear space so the floating service button never
+     covers the footer (brief §8) — footer itself is untouched */
+  padding-bottom: 96px;
+}
+
+.dark .janus-packages {
+  /* ---- dark theme (primary experience) ---- */
+  --pk-bg: #04101e;
+  --pk-surface: #0b1d30;
+  --pk-surface-2: #0e2338;
+  --pk-text: #f1f8ff;
+  --pk-muted: #b0c1d5;
+  --pk-border: #24415e;
+  --pk-accent: #41cded;
+  --pk-accent-ink: #04101e;
+  --pk-accent-soft: rgba(65, 205, 237, 0.1);
+  --pk-accent-line: rgba(65, 205, 237, 0.32);
+  --pk-grad-a: #41cded;
+  --pk-grad-b: #168cff;
+  --pk-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.72);
+  --pk-shadow-soft: 0 16px 44px -26px rgba(0, 0, 0, 0.6);
+  --pk-strip-bg: rgba(11, 29, 48, 0.82);
+  --pk-hero-veil: rgba(4, 16, 30, 0.6);
+}
+
+@media (min-width: 768px) {
+  .janus-packages {
+    padding-bottom: 0;
+    font-size: 15.5px;
+  }
+}
+
+.janus-packages :focus-visible {
+  outline: 2px solid var(--pk-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ============================================================ HERO (§4) */
+
+.janus-packages .jp-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  padding-block: 4.75rem 0.75rem;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero {
+    min-height: 640px; /* ~640px initial height, grows with text (§4) */
+    padding-block: 9rem 8.5rem; /* bottom room behind the -90px overlap */
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* short landscape viewports (e.g. 1024×768): keep the selection grid
+   within the first screen (§12.1) — the overrides live at the END of this
+   file so they win the cascade against the equal-specificity base rules */
+
+/* theme- and viewport-split background art — CSS-gated so only the
+   matching asset is ever downloaded (no flash, no desktop art on mobile) */
+.janus-packages .jp-hero__bg {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: -2;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__bg--light {
+    display: block;
+    background-image: url("/images/packages/packages-hero-light.webp");
+  }
+  .dark .janus-packages .jp-hero__bg--light {
+    display: none;
+  }
+  .dark .janus-packages .jp-hero__bg--dark {
+    display: block;
+    background-image: url("/images/packages/packages-hero-dark.webp");
+  }
+}
+
+/* lower-edge blend into the page background (§4) */
+.janus-packages .jp-hero__fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 150px;
+  background: linear-gradient(to bottom, transparent, var(--pk-bg));
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* delicate readability veil behind the text column only (desktop) */
+.janus-packages .jp-hero__veil {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to left,
+      var(--pk-hero-veil) 0%,
+      rgba(245, 242, 234, 0) 46%
+    );
+  }
+  .dark .janus-packages .jp-hero__veil {
+    background: linear-gradient(
+      to left,
+      var(--pk-hero-veil) 0%,
+      rgba(4, 16, 30, 0) 46%
+    );
+  }
+}
+
+.janus-packages .jp-hero__inner {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+}
+
+/* text physically RIGHT in both languages (artwork is baked left in the
+   hero renders — brief §4) */
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__content {
+    width: min(620px, 54%);
+    margin-left: auto; /* physical right, direction-independent */
+  }
+}
+
+.janus-packages .jp-hero__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pk-muted);
+  margin-bottom: 1.1rem;
+}
+
+.janus-packages .jp-hero__crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.janus-packages .jp-hero__crumbs a:hover {
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-hero__crumb-sep {
+  opacity: 0.45;
+  font-size: 10px;
+}
+
+.janus-packages .jp-hero__crumb-current {
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--pk-accent);
+  margin-bottom: 0.8rem;
+}
+
+.janus-packages .jp-hero__kicker-line {
+  width: 34px;
+  height: 1.5px;
+  background: var(--pk-accent);
+  opacity: 0.65;
+}
+
+.janus-packages .jp-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 6vw, 26px);
+  font-weight: 800;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__title {
+    font-size: clamp(27px, 2.9vw + 6px, 42px);
+    line-height: 1.65;
+  }
+}
+
+.janus-packages .jp-hero__title-line {
+  display: block;
+}
+
+/* second line in cyan (§4) */
+.janus-packages .jp-hero__title-line--hl {
+  color: var(--pk-accent);
+}
+
+/* keep the Arabic second line on ONE line on desktop (§4) */
+@media (min-width: 768px) {
+  html[dir="rtl"] .janus-packages .jp-hero__title-line--hl {
+    white-space: nowrap;
+  }
+}
+
+.janus-packages .jp-hero__sub {
+  max-width: 56ch;
+  color: var(--pk-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__sub {
+    font-size: 15.5px;
+    line-height: 1.95;
+    margin-bottom: 1.8rem;
+  }
+}
+
+.janus-packages .jp-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .janus-packages .jp-hero__cta {
+    gap: 0.9rem;
+  }
+}
+
+.janus-packages .jp-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s,
+    border-color 0.25s, color 0.25s;
+}
+
+.janus-packages .jp-hero__btn--primary {
+  position: relative;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  border: none;
+  box-shadow: 0 14px 34px -16px var(--pk-accent-line);
+  animation: jp-pulse 3.2s ease-in-out infinite;
+}
+
+.janus-packages .jp-hero__btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -18px var(--pk-accent-line);
+}
+
+@keyframes jp-pulse {
+  0%, 100% { box-shadow: 0 14px 34px -16px var(--pk-accent-line); }
+  50% { box-shadow: 0 14px 44px -12px var(--pk-accent-line); }
+}
+
+/* gently moving arrow (§4) */
+.janus-packages .jp-hero__btn-arrow {
+  animation: jp-arrow-dip 2.2s ease-in-out infinite;
+}
+
+@keyframes jp-arrow-dip {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(3px); }
+}
+
+.janus-packages .jp-hero__btn--ghost {
+  color: var(--pk-text);
+  background: transparent;
+  border: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-hero__btn--ghost:hover {
+  border-color: var(--pk-accent);
+  color: var(--pk-accent);
+  transform: translateY(-2px);
+}
+
+/* mobile 4:5 art below the text (§4) */
+.janus-packages .jp-hero__art {
+  position: relative;
+  width: min(54vw, 250px);
+  aspect-ratio: 4 / 5; /* reserved box — no layout shift (§10) */
+  margin-inline: auto;
+}
+
+.janus-packages .jp-hero__art-img {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.janus-packages .jp-hero__art-img--light {
+  display: block;
+  background-image: url("/images/packages/packages-hero-mobile-light.webp");
+}
+
+.dark .janus-packages .jp-hero__art-img--light {
+  display: none;
+}
+
+.dark .janus-packages .jp-hero__art-img--dark {
+  display: block;
+  background-image: url("/images/packages/packages-hero-mobile-dark.webp");
+}
+
+/* blend the mobile art bottom into the page background (§4) */
+.janus-packages .jp-hero__art-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 72px;
+  background: linear-gradient(to bottom, transparent, var(--pk-bg));
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hero__art {
+    display: none; /* desktop uses the full-bleed background pair */
+  }
+}
+
+/* ============================================= SERVICE SELECTION PANEL (§5.1) */
+
+.janus-packages .jp-panel {
+  position: relative;
+  z-index: 5;
+  margin-top: -44px; /* overlaps the hero bottom (mobile) */
+  padding-inline: 1rem;
+  scroll-margin-top: 96px; /* fixed navbar clearance for the hero CTA */
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel {
+    margin-top: -90px; /* overlaps the hero bottom by ≈90px (§5.1) */
+    padding-inline: 0;
+  }
+}
+
+.janus-packages .jp-panel__frame {
+  position: relative;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 2.4rem 1.1rem 1.8rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--pk-surface), var(--pk-surface)) padding-box,
+    linear-gradient(
+      135deg,
+      var(--pk-accent) 0%,
+      var(--pk-grad-b) 42%,
+      transparent 78%
+    ) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: var(--pk-shadow);
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__frame {
+    padding: 3rem 2.4rem 2.4rem;
+  }
+}
+
+/* small subtly pulsing badge (§5.1) */
+.janus-packages .jp-panel__badge {
+  position: absolute;
+  top: -15px;
+  inset-inline-start: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.95rem;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  box-shadow: 0 10px 26px -12px var(--pk-accent-line);
+  animation: jp-badge-pulse 3s ease-in-out infinite;
+}
+
+@keyframes jp-badge-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.janus-packages .jp-panel__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pk-accent-ink);
+  animation: jp-dot-blink 3s ease-in-out infinite;
+}
+
+@keyframes jp-dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.janus-packages .jp-panel__title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 4.6vw, 26px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0.4rem 0 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__title {
+    font-size: clamp(26px, 2.2vw + 10px, 34px);
+  }
+}
+
+.janus-packages .jp-panel__desc {
+  max-width: 62ch;
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__desc {
+    font-size: 15px;
+  }
+}
+
+/* panel head — text + switcher artwork side by side on desktop so the
+   4×2 service grid lands within the first screen (§5.1 / §12.1);
+   stacked (art between heading and grid) on mobile per §5.3 */
+.janus-packages .jp-panel__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.janus-packages .jp-panel__head-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.janus-packages .jp-panel__head-artwrap {
+  order: 2;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__head {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.2rem;
+  }
+}
+
+/* switcher artwork */
+.janus-packages .jp-panel__art {
+  display: flex;
+  justify-content: center;
+}
+
+.janus-packages .jp-panel__art-img {
+  width: clamp(180px, 46vw, 230px);
+  height: auto;
+  max-height: 170px;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__art-img {
+    width: clamp(230px, 20vw, 300px);
+  }
+}
+
+/* 4 × 2 service grid (§5.1) */
+.janus-packages .jp-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-panel__grid {
+    gap: 1rem;
+  }
+}
+
+.janus-packages .jp-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 1.15rem 0.4rem 0.9rem;
+  border-radius: 10px;
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  cursor: pointer;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s,
+    background 0.22s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tile {
+    gap: 0.6rem;
+    padding: 1.5rem 0.8rem 1.2rem;
+    border-radius: 12px;
+  }
+}
+
+/* hover: lift ~3px + cyan border (§5.1) */
+@media (hover: hover) {
+  .janus-packages .jp-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--pk-accent);
+    box-shadow: var(--pk-shadow-soft);
+  }
+}
+
+.janus-packages .jp-tile__num {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--pk-muted);
+  opacity: 0.75;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tile__num {
+    top: 11px;
+    inset-inline-start: 13px;
+    font-size: 11px;
+  }
+}
+
+.janus-packages .jp-tile__icon {
+  width: 52px; /* ≈52px mobile icon (§5.3) */
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tile__icon {
+    width: 76px; /* ≈76px desktop icon (§5.1) */
+  }
+}
+
+.janus-packages .jp-tile__name {
+  font-size: 10.5px; /* ≈10.5px, up to two lines (§5.3) */
+  font-weight: 800;
+  line-height: 1.55;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tile__name {
+    font-size: 14.5px;
+    min-height: 1.6em;
+  }
+}
+
+.janus-packages .jp-tile__count {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--pk-muted);
+  background: var(--pk-accent-soft);
+  border: 1px solid var(--pk-accent-line);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tile__count {
+    font-size: 12px;
+  }
+}
+
+/* active card: blue gradient + glowing ring + downward indicator (§5.1) */
+.janus-packages .jp-tile--active {
+  background: linear-gradient(
+    150deg,
+    var(--pk-grad-b) 0%,
+    var(--pk-grad-a) 130%
+  );
+  border-color: var(--pk-accent);
+  box-shadow: 0 0 0 2.5px var(--pk-accent-line), var(--pk-shadow-soft);
+}
+
+.janus-packages .jp-tile--active .jp-tile__num,
+.janus-packages .jp-tile--active .jp-tile__name,
+.janus-packages .jp-tile--active .jp-tile__count {
+  color: var(--pk-accent-ink);
+}
+
+.janus-packages .jp-tile--active .jp-tile__count {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.janus-packages .jp-tile__arrow {
+  position: absolute;
+  bottom: -13px;
+  inset-inline-start: 50%;
+  transform: translateX(50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 18px;
+  color: var(--pk-accent);
+  background: var(--pk-bg);
+  border: 1px solid var(--pk-border);
+  border-radius: 6px 6px 3px 3px;
+  border-top-color: var(--pk-accent);
+}
+
+html[dir="ltr"] .janus-packages .jp-tile__arrow {
+  transform: translateX(-50%);
+}
+
+/* shared kicker used by section heads */
+.janus-packages .jp-cats__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--pk-accent);
+  margin: 0 0 0.9rem;
+}
+
+.janus-packages .jp-cats__kicker-line {
+  width: 28px;
+  height: 1.5px;
+  background: var(--pk-accent);
+  opacity: 0.6;
+  flex: none;
+}
+
+/* ================================================== STICKY STRIP (§5.2) */
+
+.janus-packages .jp-strip__wrap {
+  position: sticky;
+  top: 84px; /* below the fixed 80px navbar */
+  z-index: 40;
+  padding-block: 0.6rem;
+  margin-block: 0.4rem 1.6rem;
+  background: var(--pk-strip-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 30px -22px rgba(2, 10, 22, 0.55);
+  border-block: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.janus-packages .jp-strip__label {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  white-space: nowrap;
+}
+
+.janus-packages .jp-strip__scrollwrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-strip__scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.25rem;
+}
+
+.janus-packages .jp-strip__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* edge gradients — revealed only while that side can scroll (§5.2) */
+.janus-packages .jp-strip__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+html[dir="rtl"] .janus-packages .jp-strip__edge--start {
+  right: 0;
+  background: linear-gradient(to left, transparent, var(--pk-strip-bg) 78%);
+}
+
+html[dir="ltr"] .janus-packages .jp-strip__edge--start {
+  left: 0;
+  background: linear-gradient(to right, transparent, var(--pk-strip-bg) 78%);
+}
+
+html[dir="rtl"] .janus-packages .jp-strip__edge--end {
+  left: 0;
+  background: linear-gradient(to right, transparent, var(--pk-strip-bg) 78%);
+}
+
+html[dir="ltr"] .janus-packages .jp-strip__edge--end {
+  right: 0;
+  background: linear-gradient(to left, transparent, var(--pk-strip-bg) 78%);
+}
+
+.janus-packages .jp-strip__scrollwrap[data-start="1"] .jp-strip__edge--start {
+  opacity: 1;
+}
+
+.janus-packages .jp-strip__scrollwrap[data-end="1"] .jp-strip__edge--end {
+  opacity: 1;
+}
+
+.janus-packages .jp-capsule {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 44px; /* ≈44px mobile capsules (§5.3) */
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s,
+    transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-capsule {
+    height: 48px; /* ≈48px desktop (§5.2) */
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    font-size: 13px;
+  }
+}
+
+@media (hover: hover) {
+  .janus-packages .jp-capsule:hover {
+    border-color: var(--pk-accent);
+    transform: translateY(-1px);
+  }
+}
+
+.janus-packages .jp-capsule__icon {
+  width: 26px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-capsule__icon {
+    width: 30px; /* 30px icon (§5.2) */
+  }
+}
+
+.janus-packages .jp-capsule--active {
+  background: linear-gradient(120deg, var(--pk-grad-b), var(--pk-grad-a));
+  border-color: var(--pk-accent);
+  color: var(--pk-accent-ink);
+  box-shadow: 0 10px 24px -14px var(--pk-accent-line);
+}
+
+/* ====================================================== CATALOG (§6) */
+
+.janus-packages .jp-cats {
+  padding-block: 0.5rem 4.5rem;
+  scroll-margin-top: 70px;
+}
+
+.janus-packages .jp-cats .container-site {
+  max-width: 1180px;
+}
+
+/* active service banner — cyan side accent (§6) */
+.janus-packages .jp-cat-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.3rem 1.3rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    to inline-end,
+    var(--pk-accent-soft),
+    transparent 62%
+  );
+  border: 1px solid var(--pk-border);
+  border-inline-start: 3px solid var(--pk-accent);
+  margin-bottom: 1.1rem;
+  scroll-margin-top: 158px; /* navbar (80) + stuck strip (~64) + gap */
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-cat-banner {
+    gap: 1.6rem;
+    padding: 1.5rem 1.8rem;
+  }
+}
+
+.janus-packages .jp-cat-banner__img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  flex: none;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-cat-banner__img {
+    width: 172px;
+  }
+}
+
+.janus-packages .jp-cat-banner__body {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.janus-packages .jp-cat-banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(17.5px, 3.4vw, 21px);
+  font-weight: 800;
+  line-height: 1.7;
+  margin: 0 0 0.3rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-cat-banner__title {
+    font-size: clamp(21px, 1.6vw + 12px, 26px);
+  }
+}
+
+.janus-packages .jp-cat-banner__desc {
+  color: var(--pk-muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-cat-banner__desc {
+    font-size: 14.5px;
+  }
+}
+
+.janus-packages .jp-cat-banner__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  background: var(--pk-accent-soft);
+  border: 1px solid var(--pk-accent-line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+}
+
+/* important note strip — cyan border + subtle gradient (§6) */
+.janus-packages .jp-callout {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid var(--pk-accent-line);
+  background: linear-gradient(
+    to inline-end,
+    var(--pk-accent-soft),
+    transparent 70%
+  );
+  margin-bottom: 1.4rem;
+}
+
+.janus-packages .jp-callout__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--pk-accent);
+  background: var(--pk-accent-soft);
+  border: 1px solid var(--pk-accent-line);
+}
+
+.janus-packages .jp-callout__text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* three level cards (§6) */
+.janus-packages .jp-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .janus-packages .jp-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .janus-packages .jp-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+.janus-packages .jp-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow-soft);
+  overflow: hidden;
+}
+
+/* GROWTH keeps a restrained emphasis on desktop only (never raised on
+   mobile — §6) */
+@media (min-width: 1024px) {
+  .janus-packages .jp-card--growth {
+    border-color: var(--pk-accent-line);
+    box-shadow: 0 0 0 1px var(--pk-accent-soft), var(--pk-shadow-soft);
+  }
+}
+
+.janus-packages .jp-card__head {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--pk-border);
+  background: linear-gradient(
+    to inline-end,
+    var(--pk-accent-soft),
+    transparent 58%
+  );
+}
+
+/* art physically LEFT (§6) — DOM is [art][body]; row-reverse in RTL */
+html[dir="rtl"] .janus-packages .jp-card__head {
+  flex-direction: row-reverse;
+}
+
+.janus-packages .jp-card__head-art {
+  flex: none;
+  width: 84px;
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-card__head-art {
+    width: 104px; /* ≈104px level artwork (§6) */
+  }
+}
+
+.janus-packages .jp-card__head-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-card__head-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-card__level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-card__level-latin {
+  font-family: var(--font-display);
+}
+
+.janus-packages .jp-card__level-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--pk-accent);
+  opacity: 0.6;
+}
+
+.janus-packages .jp-card__level-ar {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.janus-packages .jp-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 3vw, 19px);
+  font-weight: 800;
+  line-height: 1.7;
+  margin: 0.3rem 0 0.45rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-card__title {
+    font-size: 19px;
+  }
+}
+
+.janus-packages .jp-card__audience {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--pk-text);
+  margin: 0 0 0.35rem;
+}
+
+.janus-packages .jp-card__objective {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-card__audience {
+    font-size: 13.5px;
+  }
+  .janus-packages .jp-card__objective {
+    font-size: 13px;
+  }
+}
+
+.janus-packages .jp-card__body {
+  flex: 1;
+  padding: 1.1rem 1.2rem;
+}
+
+.janus-packages .jp-card__list-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  margin: 0 0 0.7rem;
+  color: var(--pk-text);
+}
+
+.janus-packages .jp-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+/* cyan diamond bullets (§6) */
+.janus-packages .jp-card__item {
+  position: relative;
+  padding-inline-start: 1.15rem;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-card__item {
+    font-size: 13.5px;
+  }
+}
+
+.janus-packages .jp-card__item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--pk-accent);
+  opacity: 0.85;
+}
+
+.janus-packages .jp-card__foot {
+  padding: 0 1.2rem 1.2rem;
+}
+
+/* full-width card CTA (§6) */
+.janus-packages .jp-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  border: none;
+  transition: transform 0.22s, box-shadow 0.22s, filter 0.22s;
+}
+
+.janus-packages .jp-card__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px var(--pk-accent-line);
+  filter: brightness(1.06);
+}
+
+/* ------------------------------------------------ category extras (data) */
+
+.janus-packages .jp-platforms {
+  border: 1px dashed var(--pk-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  margin-bottom: 1.4rem;
+  background: var(--pk-surface-2);
+}
+
+.janus-packages .jp-platforms__title {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 0.3rem;
+}
+
+.janus-packages .jp-platforms__note {
+  font-size: 12.5px;
+  color: var(--pk-muted);
+  margin: 0 0 0.9rem;
+}
+
+.janus-packages .jp-platforms__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.janus-packages .jp-platform {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-platform__name {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.janus-packages .jp-platform__note {
+  font-size: 12px;
+  color: var(--pk-muted);
+}
+
+.janus-packages .jp-dh {
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  padding: 1.3rem;
+  margin-bottom: 1.4rem;
+  background: var(--pk-surface-2);
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-dh {
+    padding: 1.6rem 1.8rem;
+  }
+}
+
+.janus-packages .jp-dh__title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.janus-packages .jp-dh__intro {
+  font-size: 13px;
+  color: var(--pk-muted);
+  margin: 0 0 1.1rem;
+}
+
+.janus-packages .jp-dh__terms {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-dh__terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1.4rem;
+  }
+}
+
+.janus-packages .jp-dh__term {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  border-inline-start: 2px solid var(--pk-accent-line);
+}
+
+.janus-packages .jp-dh__term-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.janus-packages .jp-dh__term-def {
+  font-size: 12px;
+  color: var(--pk-muted);
+  line-height: 1.75;
+}
+
+.janus-packages .jp-dh__policies {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-dh__policies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.janus-packages .jp-dh__policy {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-dh__policy-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  margin: 0 0 0.5rem;
+}
+
+.janus-packages .jp-dh__policy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.janus-packages .jp-dh__policy-item {
+  position: relative;
+  padding-inline-start: 0.95rem;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--pk-muted);
+}
+
+.janus-packages .jp-dh__policy-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.05rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--pk-accent);
+  opacity: 0.8;
+}
+
+.janus-packages .jp-dh__never {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px dashed var(--pk-accent-line);
+  background: var(--pk-accent-soft);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.janus-packages .jp-dh__never-item {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.75;
+}
+
+.janus-packages .jp-dh__never-item::before {
+  content: "×";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--pk-accent);
+  font-weight: 800;
+}
+
+.janus-packages .jp-examples {
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  padding: 1.3rem;
+  margin-bottom: 1.4rem;
+  background: var(--pk-surface-2);
+}
+
+.janus-packages .jp-examples__title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  margin: 0 0 0.3rem;
+}
+
+.janus-packages .jp-examples__desc {
+  font-size: 13px;
+  color: var(--pk-muted);
+  margin: 0 0 1rem;
+}
+
+.janus-packages .jp-examples__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.6rem;
+}
+
+.janus-packages .jp-examples__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.janus-packages .jp-examples__num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  flex: none;
+}
+
+/* scope boundaries */
+.janus-packages .jp-bounds {
+  border: 1px solid var(--pk-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+  background: var(--pk-surface-2);
+}
+
+.janus-packages .jp-bounds__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0 0 0.7rem;
+  color: var(--pk-text);
+}
+
+.janus-packages .jp-bounds__title svg {
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-bounds__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-bounds__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.4rem;
+  }
+}
+
+.janus-packages .jp-bounds__item {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+}
+
+.janus-packages .jp-bounds__item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--pk-accent);
+  opacity: 0.7;
+}
+
+/* ============================================================ PHILOSOPHY (§7) */
+
+.janus-packages .jp-intro {
+  padding-block: 3rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-intro {
+    padding-block: 4.5rem 5.5rem;
+  }
+}
+
+.janus-packages .jp-intro__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-intro__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 3.5rem;
+  }
+  /* image physically LEFT, text physically RIGHT (§7) */
+  html[dir="rtl"] .janus-packages .jp-intro__card {
+    flex-direction: row-reverse;
+  }
+}
+
+.janus-packages .jp-intro__media {
+  flex: none;
+  width: min(220px, 60vw); /* ≈220px on mobile (§8) */
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-intro__media {
+    width: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-intro__media {
+    width: 38%;
+    max-width: 430px;
+  }
+}
+
+.janus-packages .jp-intro__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-intro__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-intro__title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 4.4vw, 25px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.8rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-intro__title {
+    font-size: clamp(25px, 2vw + 12px, 32px);
+  }
+}
+
+.janus-packages .jp-intro__desc {
+  color: var(--pk-muted);
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 0 0 1.5rem;
+  max-width: 60ch;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-intro__desc {
+    font-size: 15px;
+  }
+}
+
+.janus-packages .jp-principles {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.janus-packages .jp-principle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  border-inline-start: 2.5px solid var(--pk-accent);
+}
+
+.janus-packages .jp-principle__num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  flex: none;
+}
+
+.janus-packages .jp-principle__title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ============================================================ INTEGRATED (§7) */
+
+.janus-packages .jp-integrated {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-integrated__head {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+.janus-packages .jp-integrated__head .jp-cats__kicker {
+  justify-content: center;
+}
+
+.janus-packages .jp-integrated__title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 4.4vw, 25px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.7rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-integrated__title {
+    font-size: clamp(25px, 2vw + 12px, 32px);
+  }
+}
+
+.janus-packages .jp-integrated__desc {
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-integrated__desc {
+    font-size: 15px;
+  }
+}
+
+.janus-packages .jp-integrated__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .janus-packages .jp-integrated__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-integrated__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+.janus-packages .jp-ipack {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow-soft);
+  overflow: hidden;
+}
+
+.janus-packages .jp-ipack--featured {
+  border-color: var(--pk-accent-line);
+  box-shadow: 0 0 0 1px var(--pk-accent-soft), var(--pk-shadow-soft);
+}
+
+/* art ≈110px above the text (§7) */
+.janus-packages .jp-ipack__art {
+  display: flex;
+  justify-content: center;
+  padding: 1.3rem 1.2rem 0.2rem;
+}
+
+.janus-packages .jp-ipack__art-img {
+  width: clamp(120px, 34vw, 150px);
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-ipack__art-img {
+    width: 110px;
+  }
+}
+
+.janus-packages .jp-ipack__head {
+  text-align: center;
+  padding: 0.6rem 1.2rem 0.9rem;
+  border-bottom: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-ipack__name {
+  font-family: var(--font-display);
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--pk-accent);
+  margin-bottom: 0.4rem;
+}
+
+.janus-packages .jp-ipack__title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.7;
+  margin: 0 0 0.4rem;
+}
+
+.janus-packages .jp-ipack__stage {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+  margin: 0;
+}
+
+.janus-packages .jp-ipack__body {
+  flex: 1;
+  padding: 1.1rem 1.2rem;
+}
+
+.janus-packages .jp-ipack__ads-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pk-accent);
+  background: var(--pk-accent-soft);
+  border: 1px solid var(--pk-accent-line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.janus-packages .jp-ipack__list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.janus-packages .jp-ipack__item {
+  position: relative;
+  padding-inline-start: 1.05rem;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+}
+
+.janus-packages .jp-ipack__item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--pk-accent);
+  opacity: 0.85;
+}
+
+.janus-packages .jp-ipack__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.janus-packages .jp-ipack__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--pk-border);
+  color: var(--pk-muted);
+  background: var(--pk-surface-2);
+}
+
+.janus-packages .jp-ipack__tag-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.janus-packages .jp-ipack__note {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+  background: var(--pk-surface-2);
+  border: 1px dashed var(--pk-border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  margin: 0;
+}
+
+.janus-packages .jp-ipack__foot {
+  padding: 0 1.2rem 1.2rem;
+}
+
+.janus-packages .jp-ipack__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  transition: transform 0.22s, box-shadow 0.22s, filter 0.22s;
+}
+
+.janus-packages .jp-ipack__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px var(--pk-accent-line);
+  filter: brightness(1.06);
+}
+
+/* ==================================================== HOSTING & DOMAIN (§7) */
+
+.janus-packages .jp-hosting {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-hosting__card {
+  max-width: 1180px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow);
+  padding: 1.6rem 1.2rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hosting__card {
+    padding: 2.4rem 2.2rem;
+  }
+}
+
+.janus-packages .jp-hosting__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-hosting__grid {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+  /* hosting image physically LEFT (§7) */
+  html[dir="rtl"] .janus-packages .jp-hosting__grid {
+    flex-direction: row-reverse;
+  }
+}
+
+.janus-packages .jp-hosting__media {
+  flex: none;
+  width: min(220px, 58vw); /* ≈220px mobile (§8) */
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-hosting__media {
+    width: 290px;
+    margin-block: 0.5rem;
+  }
+}
+
+.janus-packages .jp-hosting__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-hosting__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-hosting__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hosting__title {
+    font-size: clamp(24px, 1.8vw + 12px, 30px);
+  }
+}
+
+.janus-packages .jp-hosting__desc {
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0 0 1.4rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hosting__desc {
+    font-size: 15px;
+  }
+}
+
+/* nine hosting services — two-column grid (§7) */
+.janus-packages .jp-hosting__options {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hosting__options {
+    gap: 0.7rem;
+  }
+}
+
+.janus-packages .jp-hosting__option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-hosting__option {
+    font-size: 13.5px;
+  }
+}
+
+.janus-packages .jp-hosting__option-num {
+  font-family: var(--font-display);
+  flex: none;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-hosting__quote {
+  border: 1px solid var(--pk-accent-line);
+  border-radius: 12px;
+  background: linear-gradient(
+    to inline-end,
+    var(--pk-accent-soft),
+    transparent 55%
+  );
+  padding: 1.2rem 1.3rem;
+}
+
+.janus-packages .jp-hosting__quote-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 800;
+  margin: 0 0 0.8rem;
+}
+
+.janus-packages .jp-hosting__quote-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.2rem;
+}
+
+.janus-packages .jp-hosting__quote-item {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--pk-muted);
+}
+
+.janus-packages .jp-hosting__quote-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--pk-accent);
+  opacity: 0.85;
+}
+
+.janus-packages .jp-hosting__guard {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--pk-muted);
+  margin: 0 0 1.1rem;
+}
+
+.janus-packages .jp-hosting__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  transition: transform 0.22s, box-shadow 0.22s, filter 0.22s;
+}
+
+.janus-packages .jp-hosting__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px var(--pk-accent-line);
+  filter: brightness(1.06);
+}
+
+/* ================================================================ CUSTOM (§7) */
+
+.janus-packages .jp-custom {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-custom__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 1180px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow-soft);
+  padding: 1.8rem 1.3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-custom__card {
+    padding: 2.4rem 2.2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-custom__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+  html[dir="rtl"] .janus-packages .jp-custom__card {
+    flex-direction: row-reverse; /* custom image physically LEFT (§7) */
+  }
+}
+
+.janus-packages .jp-custom__media {
+  flex: none;
+  width: min(220px, 58vw); /* ≈220px mobile (§8) */
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-custom__media {
+    width: 360px;
+  }
+}
+
+.janus-packages .jp-custom__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-custom__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-custom__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-custom__title {
+    font-size: clamp(24px, 1.8vw + 12px, 30px);
+  }
+}
+
+.janus-packages .jp-custom__desc {
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0 0 1.3rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-custom__desc {
+    font-size: 15px;
+  }
+}
+
+.janus-packages .jp-custom__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.janus-packages .jp-custom__example {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pk-muted);
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+@media (hover: hover) {
+  .janus-packages .jp-custom__example:hover {
+    border-color: var(--pk-accent);
+    color: var(--pk-accent);
+  }
+}
+
+/* =============================================================== PRICING (§7) */
+
+.janus-packages .jp-pricing {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-pricing__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 1080px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow-soft);
+  padding: 1.8rem 1.3rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-pricing__card {
+    padding: 2.4rem 2.2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-pricing__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+  html[dir="rtl"] .janus-packages .jp-pricing__card {
+    flex-direction: row-reverse; /* pricing image physically LEFT (§7) */
+  }
+}
+
+.janus-packages .jp-pricing__media {
+  flex: none;
+  width: min(200px, 55vw);
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-pricing__media {
+    width: 250px;
+  }
+}
+
+.janus-packages .jp-pricing__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-pricing__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-pricing__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-pricing__title {
+    font-size: clamp(24px, 1.8vw + 12px, 30px);
+  }
+}
+
+.janus-packages .jp-pricing__copy {
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-pricing__copy {
+    font-size: 15px;
+  }
+}
+
+/* three points as lines with cyan top accents (§7) */
+.janus-packages .jp-pricing__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.janus-packages .jp-pricing__item {
+  border-top: 2.5px solid var(--pk-accent);
+  background: linear-gradient(
+    to bottom,
+    var(--pk-accent-soft),
+    transparent 80%
+  );
+  border-radius: 0 0 10px 10px;
+  padding: 0.85rem 1rem 0.7rem;
+}
+
+.janus-packages .jp-pricing__text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* ========================================================== TESTIMONIALS (§7) */
+
+.janus-packages .jp-tst {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-tst__head {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.janus-packages .jp-tst__head .jp-cats__kicker {
+  justify-content: center;
+}
+
+.janus-packages .jp-tst__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.6rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tst__title {
+    font-size: clamp(24px, 1.8vw + 12px, 30px);
+  }
+}
+
+.janus-packages .jp-tst__desc {
+  color: var(--pk-muted);
+  font-size: 13.5px;
+  line-height: 1.95;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tst__desc {
+    font-size: 15px;
+  }
+}
+
+/* honest empty state — dotted border (§7) */
+.janus-packages .jp-tst__empty {
+  max-width: 760px;
+  margin-inline: auto;
+  border: 2px dashed var(--pk-border);
+  border-radius: 16px;
+  background: var(--pk-surface);
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tst__empty {
+    padding: 2.8rem 3rem;
+  }
+}
+
+.janus-packages .jp-tst__empty-art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.janus-packages .jp-tst__empty-img {
+  width: min(180px, 46vw);
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tst__empty-img {
+    width: 230px;
+  }
+}
+
+.janus-packages .jp-tst__empty-note {
+  color: var(--pk-muted);
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 0 0 1.4rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-tst__empty-note {
+    font-size: 15px;
+  }
+}
+
+.janus-packages .jp-tst__empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 0.7rem 1.6rem;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--pk-accent);
+  background: transparent;
+  border: 1.5px solid var(--pk-accent-line);
+  transition: background 0.22s, color 0.22s, transform 0.22s,
+    box-shadow 0.22s;
+}
+
+.janus-packages .jp-tst__empty-cta:hover {
+  background: var(--pk-accent);
+  color: var(--pk-accent-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -16px var(--pk-accent-line);
+}
+
+/* ==================================================================== FAQ (§7) */
+
+.janus-packages .jp-faq {
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-faq__card {
+  max-width: 1180px;
+  margin-inline: auto;
+  border-radius: 16px;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  box-shadow: var(--pk-shadow-soft);
+  padding: 1.8rem 1.3rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-faq__card {
+    padding: 2.4rem 2.2rem;
+  }
+}
+
+.janus-packages .jp-faq__head {
+  margin-bottom: 1.4rem;
+}
+
+.janus-packages .jp-faq__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.2vw, 24px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-faq__title {
+    font-size: clamp(24px, 1.8vw + 12px, 30px);
+  }
+}
+
+.janus-packages .jp-faq__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-faq__grid {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+  /* faq image beside the accordion — physically LEFT (§7) */
+  html[dir="rtl"] .janus-packages .jp-faq__grid {
+    flex-direction: row-reverse;
+  }
+}
+
+.janus-packages .jp-faq__media {
+  flex: none;
+  width: min(200px, 52vw);
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-faq__media {
+    width: 250px;
+    position: sticky;
+    top: 170px;
+  }
+}
+
+.janus-packages .jp-faq__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-faq__list {
+  flex: 1;
+  min-width: 0;
+}
+
+.janus-packages .jp-faq__item {
+  border-bottom: 1px solid var(--pk-border);
+}
+
+.janus-packages .jp-faq__trigger {
+  padding-block: 1.05rem;
+  text-align: start;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--pk-text);
+  min-height: 44px;
+  transition: color 0.2s;
+}
+
+.janus-packages .jp-faq__trigger:hover {
+  color: var(--pk-accent);
+  text-decoration: none;
+}
+
+.janus-packages .jp-faq__trigger[data-state="open"] {
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-faq__answer {
+  padding-bottom: 1.1rem;
+  font-size: 13.5px;
+  line-height: 2;
+  color: var(--pk-muted);
+  text-align: start;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-faq__answer {
+    font-size: 14.5px;
+  }
+}
+
+/* ============================================================= FINAL CTA (§7) */
+
+.janus-packages .jp-final {
+  position: relative;
+  padding-block: 1rem 4.5rem;
+}
+
+.janus-packages .jp-final__card {
+  display: flex;
+  flex-direction: column-reverse; /* art below the text on mobile */
+  gap: 1.6rem;
+  max-width: 1180px;
+  margin-inline: auto;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    var(--pk-surface) 0%,
+    var(--pk-accent-soft) 100%
+  );
+  border: 1px solid var(--pk-accent-line);
+  box-shadow: var(--pk-shadow);
+  padding: 2rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-final__card {
+    padding: 2.8rem 2.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+  }
+  html[dir="rtl"] .janus-packages .jp-final__card {
+    flex-direction: row-reverse; /* cta art physically LEFT (§7) */
+  }
+}
+
+.janus-packages .jp-final__art {
+  flex: none;
+  width: min(210px, 55vw);
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__art {
+    width: 370px;
+  }
+}
+
+.janus-packages .jp-final__art-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-final__body {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__body {
+    text-align: start;
+  }
+}
+
+.janus-packages .jp-final__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--pk-accent);
+  margin-bottom: 0.9rem;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__kicker {
+    justify-content: flex-start;
+  }
+}
+
+.janus-packages .jp-final__kicker-line {
+  width: 28px;
+  height: 1.5px;
+  background: var(--pk-accent);
+  opacity: 0.6;
+}
+
+.janus-packages .jp-final__title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 4.6vw, 26px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0 0 0.7rem;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-final__title {
+    font-size: clamp(26px, 2vw + 12px, 34px);
+  }
+}
+
+.janus-packages .jp-final__copy {
+  color: var(--pk-muted);
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 0 0 1.6rem;
+  max-width: 54ch;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .janus-packages .jp-final__copy {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__copy {
+    margin-inline: 0;
+  }
+}
+
+.janus-packages .jp-final__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .janus-packages .jp-final__cta {
+    justify-content: flex-start;
+  }
+}
+
+/* soft blend of the page canvas into the global background right before
+   the shared footer (dark theme only — light page bg equals the global) */
+.dark .janus-packages .jp-final::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, var(--background));
+  pointer-events: none;
+}
+
+/* ============================================ MOBILE FAB + BOTTOM SHEET (§5.3) */
+
+.janus-packages .jp-fab {
+  position: fixed;
+  bottom: 1.1rem;
+  left: 1rem; /* physically lower-left (§5.3) */
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 54px; /* ≈54px (§5.3) */
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pk-accent-ink);
+  background: linear-gradient(120deg, var(--pk-grad-a), var(--pk-grad-b));
+  box-shadow: 0 16px 38px -14px rgba(2, 10, 22, 0.6);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  animation: jp-fab-pulse 3.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes jp-fab-pulse {
+  0%, 100% { box-shadow: 0 16px 38px -14px rgba(2, 10, 22, 0.6); }
+  50% { box-shadow: 0 16px 46px -10px var(--pk-accent-line); }
+}
+
+/* mobile-only control (§5.3) */
+@media (min-width: 768px) {
+  .janus-packages .jp-fab {
+    display: none;
+  }
+}
+
+.janus-packages .jp-fab--show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.janus-packages .jp-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.janus-packages .jp-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: rgba(2, 10, 22, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.janus-packages .jp-sheet__panel {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 82vh;
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-border);
+  border-bottom: none;
+  box-shadow: 0 -18px 50px -20px rgba(2, 10, 22, 0.55);
+  padding: 0.6rem 1rem 1.6rem;
+}
+
+.janus-packages .jp-sheet__grabber {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--pk-border);
+  margin: 0.4rem auto 0.8rem;
+}
+
+.janus-packages .jp-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.janus-packages .jp-sheet__title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.janus-packages .jp-sheet__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-border);
+  background: var(--pk-surface-2);
+  color: var(--pk-text);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.janus-packages .jp-sheet__close:hover {
+  border-color: var(--pk-accent);
+  color: var(--pk-accent);
+}
+
+.janus-packages .jp-sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.janus-packages .jp-sheet__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.9rem 0.35rem 0.7rem;
+  border-radius: 10px;
+  background: var(--pk-surface-2);
+  border: 1px solid var(--pk-border);
+  color: var(--pk-text);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.janus-packages .jp-sheet__tile:hover {
+  border-color: var(--pk-accent);
+}
+
+.janus-packages .jp-sheet__tile--active {
+  background: linear-gradient(
+    150deg,
+    var(--pk-grad-b) 0%,
+    var(--pk-grad-a) 130%
+  );
+  border-color: var(--pk-accent);
+  color: var(--pk-accent-ink);
+}
+
+.janus-packages .jp-sheet__tile-icon {
+  width: 52px;
+  height: auto;
+  object-fit: contain;
+}
+
+.janus-packages .jp-sheet__tile-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+
+/* ================================================== REDUCED MOTION (§10) */
+
+@media (prefers-reduced-motion: reduce) {
+  .janus-packages *,
+  .janus-packages *::before,
+  .janus-packages *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .janus-packages .jp-hero__btn--primary,
+  .janus-packages .jp-hero__btn-arrow,
+  .janus-packages .jp-panel__badge,
+  .janus-packages .jp-panel__badge-dot,
+  .janus-packages .jp-fab {
+    animation: none !important;
+  }
+}
+
+/* ============================== short-landscape overrides (see hero note) */
+
+@media (min-width: 768px) and (max-height: 820px) {
+  .janus-packages .jp-hero {
+    min-height: 560px;
+    padding-block: 7.5rem 7rem;
+  }
+  .janus-packages .jp-panel__frame {
+    padding-block: 2rem 1.6rem;
+  }
+  .janus-packages .jp-panel__head {
+    margin-bottom: 0.7rem;
+  }
+  .janus-packages .jp-panel__art-img {
+    width: clamp(190px, 18vw, 250px);
+  }
+  .janus-packages .jp-panel__title {
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* ================================ tiny phones (≤350px wide) (§8)
+   Keep the selection panel inside the first screen on the smallest
+   supported devices: smaller 4:5 art + tighter type. */
+@media (max-width: 350px) {
+  .janus-packages .jp-hero__art {
+    width: 48vw;
+  }
+  .janus-packages .jp-hero__title {
+    font-size: 21px;
+    line-height: 1.65;
+  }
+  .janus-packages .jp-hero__sub {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 1.1rem;
+  }
+  .janus-packages .jp-hero__btn {
+    font-size: 13.5px;
+    padding-inline: 1.2rem;
+  }
+}
+
+
+/* ── optional approved price (admin Packages module, audit §9.4) ──
+   Rendered only when an approved price exists; stays quiet and
+   secondary to the CTA. */
+.jp-card__price {
+  margin: 0 0 0.55rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.jp-card__price-value {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #168cff;
+  letter-spacing: 0.02em;
+}

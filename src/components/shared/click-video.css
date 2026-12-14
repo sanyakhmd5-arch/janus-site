@@ -1,0 +1,121 @@
+/* ============================================================
+   Click-to-load video section — used ONLY by /services/seo and
+   /about/story. Scoped under .cv-* so nothing else is affected.
+
+   · centered, max-width 960px, locked 16:9
+   · thumbnail facade + accessible play button; the YouTube iframe
+     (privacy-enhanced youtube-nocookie domain) is created only
+     after the visitor clicks — no player library, no autoplay
+   · frame, border, shadow and play control are theme-aware via
+     the site's CSS variables in Dark and Light mode
+   ============================================================ */
+
+.cv-section {
+  padding-block: clamp(28px, 4.5vw, 56px);
+}
+
+.cv-heading {
+  margin: 0 auto 1.75rem;
+  text-align: center;
+  font-family: var(--font-alexandria), var(--font-manrope), sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cv-frame {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 30px 70px -34px rgba(2, 12, 27, 0.5);
+}
+
+.cv-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.cv-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  display: block;
+  cursor: pointer;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cv-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* gentle veil so the play control stays legible on bright posters */
+.cv-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 12, 24, 0.22);
+  transition: background 0.25s ease;
+}
+
+.cv-play:hover::after,
+.cv-play:focus-visible::after {
+  background: rgba(4, 12, 24, 0.12);
+}
+
+.cv-play:focus-visible {
+  outline: 2px solid #20cfff;
+  outline-offset: 3px;
+}
+
+.cv-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 9vw, 78px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #20cfff 0%, #168cff 58%, #0b3a78 100%);
+  color: #ffffff;
+  box-shadow:
+    0 18px 44px -12px rgba(22, 140, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cv-play:hover .cv-btn {
+  transform: scale(1.07);
+  box-shadow:
+    0 22px 54px -12px rgba(22, 140, 255, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+}
+
+.cv-play:active .cv-btn {
+  transform: scale(0.97);
+}
+
+.cv-btn svg {
+  width: 42%;
+  height: 42%;
+  margin-inline-start: 4%;
+}
