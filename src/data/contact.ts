@@ -227,12 +227,11 @@ export const CONTACT_V2 = {
     whatsapp: {
       label: { ar: "واتساب", en: "WhatsApp" } as L<string>,
       number: "012 84 53 91 92",
-      /* Supplied verbatim by the owner prompt. FLAGGED FOR CONFIRMATION:
-         the displayed number (012 84 53 91 92 → +20 128 453 9192) and the
-         supplied wa.me URL (2011284539192) do NOT match. Kept exactly as
-         supplied per the prompt's instruction — do not "fix" either side
-         until the owner confirms which is correct. */
-      href: "https://wa.me/2011284539192",
+      /* Owner-confirmed 2026-12-15: the WhatsApp number is 012 84 53 91 92
+         (+20 128 453 9192). The earlier wa.me URL carried an extra digit
+         (2011284539192) and was corrected here to match the number shown
+         on the page. Keep the two in sync if this ever changes. */
+      href: "https://wa.me/201284539192",
       sub: { ar: "واتساب", en: "WhatsApp" } as L<string>,
     },
     location: {
