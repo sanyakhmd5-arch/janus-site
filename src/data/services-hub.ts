@@ -71,7 +71,7 @@ export const SERVICE_GROUPS: HubGroup[] = [
     icon: "trend",
     title: { ar: "تسويق ونمو", en: "Marketing & Growth" } as L<string>,
     desc: {
-      ar: "منظومة نمو متكاملة — من الاستراتيجية إلى الانتشار المستدام.",
+      ar: "من الاستراتيجية إلى الانتشار المستدام — نمو يُقاس بأرقامه.",
       en: "An integrated growth system — from strategy to sustainable reach.",
     } as L<string>,
     services: [
@@ -138,7 +138,7 @@ export const SERVICE_GROUPS: HubGroup[] = [
     icon: "clapper",
     title: { ar: "إنتاج إعلامي", en: "Media Production" } as L<string>,
     desc: {
-      ar: "محتوى بصري أصيل يُنتج بعناية.",
+      ar: "تصوير وفيديو وموشن جرافيك تحت سقف واحد.",
       en: "Original visual content, produced with care.",
     } as L<string>,
     services: [

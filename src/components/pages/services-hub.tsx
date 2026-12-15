@@ -104,7 +104,7 @@ export function ServicesHub({
             aria-label="Breadcrumb"
           >
             <span className="flex items-center gap-2">
-              <Link href="/" className="jv3-link transition-colors hover:text-gold">
+              <Link href="/" className="jv3-link inline-flex min-h-10 items-center transition-colors hover:text-gold">
                 {tr(UI.home)}
               </Link>
             </span>

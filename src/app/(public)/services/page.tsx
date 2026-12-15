@@ -11,7 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
     descAr:
       "تطوير مواقع، تحسين محركات بحث، تطبيقات هاتف، أنظمة رقمية، تصميم جرافيكي، وإدارة منصات التواصل.",
     path: "/services",
-    pageTitle: lang === "ar" ? "خدماتنا — نبني" : "Services — We Build",
+    pageTitle:
+      lang === "ar"
+        ? "خدماتنا — منظومة متكاملة، في اتجاه واحد"
+        : "Services — one integrated system, one direction",
     pageDescription:
       lang === "ar"
         ? "تطوير مواقع، تحسين محركات بحث، تطبيقات هاتف، أنظمة رقمية، تصميم جرافيكي، وإدارة منصات التواصل."
