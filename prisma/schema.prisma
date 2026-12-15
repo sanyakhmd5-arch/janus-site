@@ -9,7 +9,10 @@
 // production — the schema is portable.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  /* libSQL driver adapter (Turso) — Prisma needs the flag to accept
+     `new PrismaClient({ adapter })`. */
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
