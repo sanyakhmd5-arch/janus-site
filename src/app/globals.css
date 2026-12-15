@@ -274,6 +274,14 @@
     position: relative;
   }
 
+  /* route transitions (RouteScroll): while a new route settles, smooth
+     scrolling is off so the route-change reset is an instant jump to the
+     hero instead of an animation from the previous page's offset. */
+  html.no-smooth,
+  html.no-smooth * {
+    scroll-behavior: auto !important;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     text-rendering: optimizeLegibility;
