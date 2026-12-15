@@ -11,6 +11,7 @@ import { UI } from "@/data/ui";
 import { Reveal } from "@/components/shared/reveal";
 import { CtaSection } from "@/components/shared/cta-section";
 import { AmbientGate, CineHeading, useCine } from "@/components/shared/cinematic";
+import { ServiceMotion } from "@/components/services/service-motion";
 
 const GROUP_ICONS = {
   code: CodeXml,
@@ -25,7 +26,7 @@ function ServiceVisual({ slug }: { slug: string }) {
   if (!markup) return null;
   return (
     <div
-      className="hidden text-foreground/25 transition-colors duration-500 group-hover:text-gold sm:col-span-4 sm:block"
+      className="svm-art order-first mb-1 h-24 w-32 text-foreground/25 transition-colors duration-500 group-hover:text-gold sm:order-none sm:mb-0 sm:h-auto sm:w-auto sm:col-span-4 sm:block"
       aria-hidden
       // markup is static, ported verbatim from the approved reference build
       dangerouslySetInnerHTML={{ __html: markup }}
@@ -190,17 +191,18 @@ export function ServicesHub({
                   const visualSlug =
                     service.href.replace(/^\/(services|marketing)\//, "") || "services";
                   return (
-                    <Reveal key={service.href} delay={Math.min(i * 0.06, 0.2)}>
+                    <ServiceMotion key={service.href} slug={visualSlug} index={i}>
                       <Link
                         href={service.href}
                         className="group relative grid items-center gap-5 border-t py-9 sm:grid-cols-12 sm:gap-6 sm:py-11"
                         style={{ borderColor: "var(--border)" }}
                       >
+                        <span aria-hidden className="svm-rule" />
                         <span
                           aria-hidden
                           className="absolute inset-0 -z-[1] bg-gradient-to-r from-transparent via-gold/[0.05] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 rtl:bg-gradient-to-l"
                         />
-                        <div className="sm:col-span-7">
+                        <div className="svm-copy sm:col-span-7">
                           <h3 className="font-display text-2xl font-extrabold leading-tight transition-colors duration-300 group-hover:text-gold sm:text-3xl">
                             {tr(service.title)}
                           </h3>
@@ -222,7 +224,7 @@ export function ServicesHub({
                           </span>
                         </span>
                       </Link>
-                    </Reveal>
+                    </ServiceMotion>
                   );
                 })}
                 <div className="border-t" style={{ borderColor: "var(--border)" }} />
