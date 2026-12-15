@@ -32,7 +32,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export const CINE_EASE = [0.22, 1, 0.36, 1] as const;
 export const CINE_SPRING = [0.34, 1.56, 0.64, 1] as const;
@@ -182,9 +182,8 @@ export function CineImage({
     <div className={`cine-img ${className ?? ""}`}>
       <motion.div
         className="cine-img__clip h-full w-full"
-        initial={reduced ? false : { clipPath: MASK_FROM[direction], scale: scaleFrom }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-        viewport={{ once: true, margin: "-10% 0px" }}
+        initial={false}
+        animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
         transition={{ duration, delay, ease: CINE_EASE }}
       >
         {ambient && !reduced ? (
@@ -224,6 +223,126 @@ export function CineImage({
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.9, delay: delay + 0.25, ease: CINE_EASE }}
       />
+    </div>
+  );
+}
+
+/* ── 2b · ClipReveal — fail-open masked reveal ─────────────────────
+   The mask is a PROGRESSIVE ENHANCEMENT, never a gate on visibility.
+
+   Why this exists (2026-12-15, live-deploy defect): the previous
+   implementation armed the mask with framer-motion `whileInView`
+   (`initial={{ clipPath: "inset(…)" }}`, `viewport.margin: "-80px"`).
+   An IntersectionObserver does not reliably report an intersection
+   for a wrapper whose only child is clipped to zero height: on the
+   deployed site the observer answered `isIntersecting: false` with a
+   zero intersection ratio while the wrapper sat in the middle of the
+   viewport, so `whileInView` never fired. The wrapper kept
+   `clip-path: inset(0% 0% 100% 0%)`, the box stayed empty, and
+   because Chrome defers `loading="lazy"` images inside a zero-area
+   clip the image never even started downloading (naturalWidth 0).
+   Four images on /about/story and one on /about/mission were lost.
+
+   The fix: the mask is only ever armed when the element starts
+   clearly below the fold, and it ALWAYS opens — on intersect, on a
+   rect check during scroll/resize, or on a timeout — so a missed
+   observer can cost the animation but never the image. Already-visible
+   elements (cold load, restored scroll position, deep link) are never
+   masked at all, and reduced motion / no JS renders it open. */
+
+export function ClipReveal({
+  children,
+  from = "inset(0% 0% 100% 0%)",
+  duration = 1.1,
+  delay = 0.1,
+  scaleFrom,
+  className,
+  style,
+}: {
+  children: ReactNode;
+  /** masked state to open from (a clip-path value) */
+  from?: string;
+  duration?: number;
+  delay?: number;
+  /** optional scale settle, e.g. 1.06 → 1 */
+  scaleFrom?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  /* Fail-open: render open, and only close once we know the element is
+     off-screen (where a closed mask cannot be seen). */
+  const [open, setOpen] = useState(true);
+  const reduced = useCine();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (reduced) {
+      setOpen(true);
+      return;
+    }
+    const viewport = () => window.innerHeight || document.documentElement.clientHeight || 0;
+    /* In view already (cold load, restored scroll, deep link) → no mask. */
+    if (el.getBoundingClientRect().top < viewport() + 200) {
+      setOpen(true);
+      return;
+    }
+    setOpen(false);
+
+    let settled = false;
+    let io: IntersectionObserver | null = null;
+    let timer = 0;
+    const cleanup = () => {
+      io?.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+      window.clearTimeout(timer);
+    };
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      setOpen(true);
+    };
+    const check = () => {
+      if (settled || !ref.current) return;
+      const r = ref.current.getBoundingClientRect();
+      if (r.top < viewport() + 200 && r.bottom > -200) finish();
+    };
+
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) finish();
+        },
+        { rootMargin: "200px 0px 200px 0px", threshold: 0 },
+      );
+      io.observe(el);
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check, { passive: true });
+    /* Last resort: nothing may stay hidden, ever. */
+    timer = window.setTimeout(finish, 8000);
+    check();
+
+    return cleanup;
+  }, [reduced]);
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        ...style,
+        clipPath: open ? "inset(0% 0% 0% 0%)" : from,
+        transform: !open && scaleFrom ? `scale(${scaleFrom})` : undefined,
+        transition: open
+          ? `clip-path ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s`
+          : "none",
+      }}
+    >
+      {children}
     </div>
   );
 }

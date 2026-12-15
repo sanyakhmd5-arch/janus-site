@@ -23,7 +23,7 @@ import {
 import { UI } from "@/data/ui";
 import { PageHero } from "@/components/shared/page-hero";
 import { Reveal } from "@/components/shared/reveal";
-import { CineHeading, useCine } from "@/components/shared/cinematic";
+import { CineHeading, ClipReveal, useCine } from "@/components/shared/cinematic";
 import { CtaSection } from "@/components/shared/cta-section";
 import { ClickVideo } from "@/components/shared/click-video";
 
@@ -390,12 +390,10 @@ export function AboutStory({
                   }}
                 />
                 <div className="relative overflow-hidden">
-                  <motion.div
-                    initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-                    whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                  {/* janus-v3 curtain — fail-open mask (ClipReveal): opens
+                      on first view, on scroll, or on a timeout, and is
+                      never armed for an element already in view */}
+                  <ClipReveal from="inset(0% 0% 100% 0%)" duration={1.1} delay={0.1}>
                     <motion.div style={{ y: figYInner }} className="relative">
                       <Image
                         src={ABOUT_STORY.storyFigure}
@@ -406,7 +404,7 @@ export function AboutStory({
                         sizes="(max-width: 1024px) 80vw, 400px"
                       />
                     </motion.div>
-                  </motion.div>
+                  </ClipReveal>
                 </div>
                 <div
                   aria-hidden
@@ -493,13 +491,13 @@ export function AboutStory({
                     {/* janus-v3 — cinematic mask per dimension: past wipes
                         in from the reading-start edge, present drops as a
                         curtain, future rises from below (§7.2: no
-                        repetitive card animations) */}
-                    <motion.div
+                        repetitive card animations). Fail-open ClipReveal:
+                        the mask can never stay closed on a live visit. */}
+                    <ClipReveal
                       className="absolute inset-0"
-                      initial={{ clipPath: ["inset(100% 0% 0% 0%)", "inset(0% 0% 100% 0%)", "inset(0% 0% 100% 0%)"][i] }}
-                      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                      viewport={{ once: true, margin: "-60px" }}
-                      transition={{ duration: 1.05, delay: 0.12 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                      from={["inset(100% 0% 0% 0%)", "inset(0% 0% 100% 0%)", "inset(0% 0% 100% 0%)"][i]}
+                      duration={1.05}
+                      delay={0.12 + i * 0.09}
                     >
                       <Image
                         src={d.image}
@@ -508,7 +506,7 @@ export function AboutStory({
                         sizes="(max-width: 768px) 92vw, 33vw"
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
-                    </motion.div>
+                    </ClipReveal>
                     <div
                       aria-hidden
                       className="absolute inset-0 transition-opacity duration-700"
@@ -798,12 +796,7 @@ export function AboutMission() {
                   {/* janus-v3: horizontal wipe from the reading-start edge —
                       deliberately DIFFERENT from the story page's vertical
                       curtain (owner prompt §7.3) */}
-                  <motion.div
-                    initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-                    whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                  <ClipReveal from="inset(100% 0% 0% 0%)" duration={1.05} delay={0.1}>
                     <Image
                       src={ABOUT_MISSION.illustration}
                       alt={tr(ABOUT_MISSION.illustrationAlt)}
@@ -812,7 +805,7 @@ export function AboutMission() {
                       className="h-auto w-full"
                       sizes="(max-width: 1024px) 70vw, 340px"
                     />
-                  </motion.div>
+                  </ClipReveal>
                 </div>
               </motion.div>
             </div>
