@@ -60,17 +60,26 @@ export function ServiceMotion({
     let settled = false;
     let io: IntersectionObserver | null = null;
     let timer = 0;
+    let hold = 0;
     const cleanup = () => {
       io?.disconnect();
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
       window.clearTimeout(timer);
+      window.clearTimeout(hold);
     };
+    /* Rows that enter together cascade instead of firing as one block:
+       at most 180ms of extra wait, so nothing is ever held back for long. */
+    const stagger = Math.min(index, 2) * 90;
     const finish = () => {
       if (settled) return;
       settled = true;
       cleanup();
-      setPhase("play");
+      if (stagger > 0) {
+        hold = window.setTimeout(() => setPhase("play"), stagger);
+      } else {
+        setPhase("play");
+      }
     };
     const check = () => {
       if (settled || !ref.current) return;

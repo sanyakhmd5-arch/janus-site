@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getServerLang();
   return pageMetadata({
-    titleAr: "خدماتنا — نبني",
+    titleAr: "خدماتنا — منظومة متكاملة، في اتجاه واحد",
     descAr:
       "تطوير مواقع، تحسين محركات بحث، تطبيقات هاتف، أنظمة رقمية، تصميم جرافيكي، وإدارة منصات التواصل.",
     path: "/services",

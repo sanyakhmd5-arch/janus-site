@@ -20,13 +20,16 @@ const GROUP_ICONS = {
   clapper: Clapperboard,
 } as const;
 
+/* chapter numerals — the same editorial numbering the marketing hub uses */
+const ROMAN = ["I", "II", "III", "IV"] as const;
+
 /** Inline line-illustration for a service row (ported from the approved reference). */
 function ServiceVisual({ slug }: { slug: string }) {
   const markup = SERVICE_VISUALS[slug];
   if (!markup) return null;
   return (
     <div
-      className="svm-art order-first mb-1 h-24 w-32 text-foreground/25 transition-colors duration-500 group-hover:text-gold sm:order-none sm:mb-0 sm:h-auto sm:w-auto sm:col-span-4 sm:block"
+      className="svm-art order-first h-[72px] w-24 shrink-0 text-foreground/30 transition-colors duration-500 group-hover:text-gold sm:order-none sm:col-span-5 sm:h-[180px] sm:w-[240px] sm:justify-self-center sm:text-foreground/35"
       aria-hidden
       // markup is static, ported verbatim from the approved reference build
       dangerouslySetInnerHTML={{ __html: markup }}
@@ -76,16 +79,23 @@ export function ServicesHub({
       .filter((svc): svc is (typeof g.services)[number] => svc !== null),
   }));
 
+  const total = groups.reduce((n, g) => n + g.services.length, 0);
+  const countLabel = (n: number) =>
+    `${n} ${tr(n === 1 ? SERVICES_HUB_COPY.countOne : SERVICES_HUB_COPY.count)}`;
+
   return (
     <>
-      {/* Hero — janus-v3 “scan” identity: light sweep crossing the
-          stage + heading drifting in from the reading-start edge */}
+      {/* Hero — janus-v3 “scan” identity: light sweep crossing the stage,
+          heading drifting in from the reading-start edge, and the category
+          index sitting on the end side as the page's own table of contents. */}
       <section
-        className="grain relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40"
+        className="grain relative overflow-hidden pb-14 pt-28 sm:pb-20 sm:pt-36"
         style={{ background: "var(--surface-hero)" }}
       >
         <AmbientGate className="jv3-scan pointer-events-none absolute inset-0 z-[1]" />
-        <div className="pointer-events-none absolute -bottom-[24%] end-[-6%] w-[380px] max-w-[44%] rotate-12 opacity-[0.045]">
+        {/* watermark: anchored to the end edge, fully inside the stage so it
+            can never read as a stray dark band on narrow screens */}
+        <div className="pointer-events-none absolute end-[-10%] top-1/2 hidden w-[440px] max-w-[38%] -translate-y-1/2 rotate-12 opacity-[0.05] lg:block">
           <Image
             src="/brand/logo-mark-transparent.png"
             alt=""
@@ -103,18 +113,15 @@ export function ServicesHub({
             className="mb-10 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-muted-foreground"
             aria-label="Breadcrumb"
           >
-            <span className="flex items-center gap-2">
-              <Link href="/" className="jv3-link inline-flex min-h-10 items-center transition-colors hover:text-gold">
-                {tr(UI.home)}
-              </Link>
-            </span>
-            <span className="flex items-center gap-2">
-              <ChevronLeft className="size-3 rtl:rotate-180" strokeWidth={2} />
-              <span className="text-gold">{tr(UI.services)}</span>
-            </span>
+            <Link href="/" className="jv3-link inline-flex min-h-10 items-center transition-colors hover:text-gold">
+              {tr(UI.home)}
+            </Link>
+            <ChevronLeft className="size-3 text-foreground/30 rtl:rotate-180" strokeWidth={2} aria-hidden />
+            <span aria-current="page" className="text-gold">{tr(UI.services)}</span>
           </motion.nav>
-          <div className="grid items-end gap-10">
-            <div>
+
+          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -123,10 +130,11 @@ export function ServicesHub({
               >
                 <span className="kicker text-gold">{tr(SERVICES_HUB_COPY.kicker)}</span>
                 <span aria-hidden className="h-px w-14 bg-gold/50" />
+                <span className="text-[11px] font-semibold text-muted-foreground">
+                  {countLabel(total)}
+                </span>
               </motion.div>
-              <motion.h1
-                className="overflow-hidden font-display text-4xl font-black leading-[1.1] text-balance sm:text-5xl lg:text-6xl"
-              >
+              <motion.h1 className="overflow-hidden font-display text-4xl font-black leading-[1.1] text-balance sm:text-5xl lg:text-6xl">
                 {cineReduced ? (
                   <span className="block">{tr(SERVICES_HUB_COPY.title)}</span>
                 ) : (
@@ -144,108 +152,139 @@ export function ServicesHub({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.22 }}
-                className="mt-7 max-w-2xl text-pretty text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9"
+                className="mt-6 max-w-2xl text-pretty text-base leading-8 text-muted-foreground sm:mt-7 sm:text-lg sm:leading-9"
               >
                 {tr(SERVICES_HUB_COPY.sub)}
               </motion.p>
             </div>
+
+            {/* category index — the page's table of contents, also the
+                fastest way through a long page */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="lg:col-span-5"
+            >
+              <div className="mb-3 flex items-center gap-3">
+                <span className="kicker text-foreground/40">{tr(SERVICES_HUB_COPY.index)}</span>
+                <span aria-hidden className="h-px flex-1 bg-[var(--border)]" />
+              </div>
+              <nav aria-label={tr(SERVICES_HUB_COPY.index)} className="card-janus overflow-hidden">
+                {groups.map((group, i) => {
+                  const Icon = GROUP_ICONS[group.icon];
+                  return (
+                    <Link
+                      key={group.id}
+                      href={`#${group.id}`}
+                      className="group flex items-center gap-3 border-b px-4 py-2.5 transition-colors last:border-b-0 hover:bg-gold/[0.06] sm:px-5 sm:py-3"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      <Icon className="size-4 shrink-0 text-gold/70 transition-colors group-hover:text-gold" strokeWidth={1.75} aria-hidden />
+                      <span className="flex-1 font-display text-[14px] font-bold leading-snug sm:text-[15px]">
+                        {tr(group.title)}
+                      </span>
+                      <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
+                        {countLabel(group.services.length)}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Category groups */}
-      {groups.map((group) => {
-        const Icon = GROUP_ICONS[group.icon];
-        return (
-          <section
-            key={group.id}
-            id={group.id}
-            aria-labelledby={group.id}
-            className="section-pad pt-14 sm:pt-20"
-          >
-            <div className="container-site">
-              <Reveal>
-                <div className="flex items-start gap-5">
-                  <span
-                    className="grid size-14 shrink-0 place-items-center rounded-sm border"
-                    style={{ borderColor: "rgba(22,140,255,0.35)", background: "rgba(22,140,255,0.08)" }}
-                  >
-                    <Icon className="size-6 text-gold" strokeWidth={1.75} />
-                  </span>
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <span aria-hidden className="size-1.5 rotate-45 bg-gold" />
-                      <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-                        {tr(group.title)}
-                      </h2>
-                    </div>
-                    <p className="mt-2 max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-[15px]">
-                      {tr(group.desc)}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              <div className="mt-10">
-                {group.services.map((service, i) => {
-                  const visualSlug =
-                    service.href.replace(/^\/(services|marketing)\//, "") || "services";
-                  return (
-                    <ServiceMotion key={service.href} slug={visualSlug} index={i}>
-                      <Link
-                        href={service.href}
-                        className="group relative grid items-center gap-5 border-t py-9 sm:grid-cols-12 sm:gap-6 sm:py-11"
-                        style={{ borderColor: "var(--border)" }}
-                      >
-                        <span aria-hidden className="svm-rule" />
-                        <span
-                          aria-hidden
-                          className="absolute inset-0 -z-[1] bg-gradient-to-r from-transparent via-gold/[0.05] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 rtl:bg-gradient-to-l"
-                        />
-                        <div className="svm-copy sm:col-span-7">
-                          <h3 className="font-display text-2xl font-extrabold leading-tight transition-colors duration-300 group-hover:text-gold sm:text-3xl">
-                            {tr(service.title)}
-                          </h3>
-                          <p className="mt-3 max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-[15px]">
-                            {tr(service.desc)}
-                          </p>
-                          <span className="mt-5 inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-gold">
-                            {tr(UI.readMore)}
-                            <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" strokeWidth={2.5} />
-                          </span>
-                        </div>
-                        <ServiceVisual slug={visualSlug} />
-                        <span className="hidden justify-end sm:col-span-1 sm:flex">
-                          <span
-                            className="grid size-12 place-items-center rounded-full border transition-all duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-obsidian"
-                            style={{ borderColor: "var(--border)" }}
-                          >
-                            <ArrowLeft className="size-4 rtl:rotate-180" strokeWidth={2} />
-                          </span>
-                        </span>
-                      </Link>
-                    </ServiceMotion>
-                  );
-                })}
-                <div className="border-t" style={{ borderColor: "var(--border)" }} />
+      {groups.map((group, gi) => (
+        <section
+          key={group.id}
+          id={group.id}
+          aria-labelledby={`${group.id}-title`}
+          className="scroll-mt-28 pb-14 pt-16 sm:pb-20 sm:pt-24"
+        >
+          <div className="container-site">
+            <Reveal>
+              <div className="flex items-center gap-4">
+                <span className="font-display text-sm font-bold tabular-nums text-gold">
+                  {ROMAN[gi] ?? gi + 1}
+                </span>
+                <span className="kicker text-gold">{tr(group.kicker)}</span>
+                <span aria-hidden className="h-px w-14 bg-gold/50" />
               </div>
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <h2
+                  id={`${group.id}-title`}
+                  className="font-display text-2xl font-extrabold leading-tight text-balance sm:text-3xl lg:text-4xl"
+                >
+                  {tr(group.title)}
+                </h2>
+                <span className="text-[11px] font-semibold text-muted-foreground">
+                  {countLabel(group.services.length)}
+                </span>
+              </div>
+              <p className="mt-4 max-w-2xl text-pretty text-sm leading-7 text-muted-foreground sm:text-[15px]">
+                {tr(group.desc)}
+              </p>
+            </Reveal>
 
-              {group.overview && group.overviewHref && (
-                <Reveal delay={0.06}>
-                  <Link
-                    href={group.overviewHref}
-                    className="group mt-8 inline-flex items-center gap-3 rounded-sm border px-6 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50"
-                    style={{ borderColor: "var(--border)" }}
-                  >
-                    <span className="font-display text-base font-bold">{tr(group.overview)}</span>
-                    <ArrowLeft className="size-4 text-gold transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" strokeWidth={2.5} />
-                  </Link>
-                </Reveal>
-              )}
+            <div className="mt-8 sm:mt-10">
+              {group.services.map((service, i) => {
+                const visualSlug =
+                  service.href.replace(/^\/(services|marketing)\//, "") || "services";
+                const num = String(
+                  groups.slice(0, gi).reduce((n, g) => n + g.services.length, 0) + i + 1,
+                ).padStart(2, "0");
+                return (
+                  <ServiceMotion key={service.href} slug={visualSlug} index={i}>
+                    <Link
+                      href={service.href}
+                      className="group relative grid items-center gap-4 border-t py-7 sm:grid-cols-12 sm:gap-8 sm:py-8"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      <span aria-hidden className="svm-rule" />
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-gold/[0.05] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 rtl:bg-gradient-to-l"
+                      />
+                      <div className="svm-copy sm:col-span-7">
+                        <span className="inline-flex items-center gap-3">
+                          <span className="font-display text-[11px] font-bold tabular-nums tracking-[0.18em] text-gold">
+                            {num}
+                          </span>
+                          <span aria-hidden className="h-px w-6 bg-gold/40" />
+                        </span>
+                        <h3 className="mt-3 font-display text-xl font-extrabold leading-tight transition-colors duration-300 group-hover:text-gold sm:text-2xl lg:text-[28px]">
+                          {tr(service.title)}
+                        </h3>
+                        <p className="mt-2.5 max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-[15px]">
+                          {tr(service.desc)}
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-gold">
+                          {tr(UI.readMore)}
+                          <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" strokeWidth={2.5} />
+                        </span>
+                      </div>
+                      <ServiceVisual slug={visualSlug} />
+                    </Link>
+                  </ServiceMotion>
+                );
+              })}
+              <div className="border-t" style={{ borderColor: "var(--border)" }} />
             </div>
-          </section>
-        );
-      })}
+
+            {group.overview && group.overviewHref && (
+              <Reveal delay={0.06}>
+                <Link href={group.overviewHref} className="btn-janus-ghost mt-8">
+                  {tr(group.overview)}
+                  <ArrowLeft className="size-4 rtl:rotate-180" strokeWidth={2.5} />
+                </Link>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      ))}
 
       <CtaSection />
     </>

@@ -11,6 +11,8 @@ export interface HubService {
 export interface HubGroup {
   id: string;
   icon: "code" | "trend" | "pen" | "clapper";
+  /** one-word verb label that sits with the group numeral */
+  kicker: L<string>;
   title: L<string>;
   desc: L<string>;
   services: HubService[];
@@ -28,13 +30,19 @@ export const SERVICES_HUB_COPY = {
     ar: "أربع فئات تعمل معًا كمنظومة واحدة — التقنية والتسويق والتصميم والإنتاج الإعلامي.",
     en: "Four categories working together as one system — technology, marketing, design and media production.",
   } as L<string>,
+  /** label above the in-hero category index */
+  index: { ar: "الفهرس", en: "Index" } as L<string>,
+  /** «3 خدمات» — the count under each category in the index */
+  count: { ar: "خدمات", en: "services" } as L<string>,
+  countOne: { ar: "خدمة", en: "service" } as L<string>,
 } as const;
 
 export const SERVICE_GROUPS: HubGroup[] = [
   {
     id: "cat-0",
     icon: "code",
-    title: { ar: "حلول تقنية", en: "Technology Solutions" } as L<string>,
+    kicker: { ar: "نبني", en: "We build" } as L<string>,
+        title: { ar: "حلول تقنية", en: "Technology Solutions" } as L<string>,
     desc: {
       ar: "المواقع والتطبيقات والأنظمة — الأصول الرقمية التي يقوم عليها كل شيء.",
       en: "Websites, apps and systems — the digital assets everything stands on.",
@@ -69,7 +77,8 @@ export const SERVICE_GROUPS: HubGroup[] = [
   {
     id: "cat-1",
     icon: "trend",
-    title: { ar: "تسويق ونمو", en: "Marketing & Growth" } as L<string>,
+    kicker: { ar: "نُنمّي", en: "We grow" } as L<string>,
+        title: { ar: "تسويق ونمو", en: "Marketing & Growth" } as L<string>,
     desc: {
       ar: "من الاستراتيجية إلى الانتشار المستدام — نمو يُقاس بأرقامه.",
       en: "An integrated growth system — from strategy to sustainable reach.",
@@ -117,7 +126,8 @@ export const SERVICE_GROUPS: HubGroup[] = [
   {
     id: "cat-2",
     icon: "pen",
-    title: { ar: "تصميم وهوية بصرية", en: "Graphic Design & Branding" } as L<string>,
+    kicker: { ar: "نُصمّم", en: "We design" } as L<string>,
+        title: { ar: "تصميم وهوية بصرية", en: "Graphic Design & Branding" } as L<string>,
     desc: {
       ar: "هوية بصرية تتحدث بوضوح في كل نقطة تواصل.",
       en: "A visual identity that speaks clearly at every touchpoint.",
@@ -136,7 +146,8 @@ export const SERVICE_GROUPS: HubGroup[] = [
   {
     id: "cat-3",
     icon: "clapper",
-    title: { ar: "إنتاج إعلامي", en: "Media Production" } as L<string>,
+    kicker: { ar: "نُنتج", en: "We produce" } as L<string>,
+        title: { ar: "إنتاج إعلامي", en: "Media Production" } as L<string>,
     desc: {
       ar: "تصوير وفيديو وموشن جرافيك تحت سقف واحد.",
       en: "Original visual content, produced with care.",
