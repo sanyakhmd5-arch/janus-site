@@ -95,7 +95,7 @@ export function ServicesHub({
         <AmbientGate className="jv3-scan pointer-events-none absolute inset-0 z-[1]" />
         {/* watermark: anchored to the end edge, fully inside the stage so it
             can never read as a stray dark band on narrow screens */}
-        <div className="pointer-events-none absolute end-[-10%] top-1/2 hidden w-[440px] max-w-[38%] -translate-y-1/2 rotate-12 opacity-[0.05] lg:block">
+        <div className="pointer-events-none absolute end-[-10%] top-[58%] hidden w-[400px] max-w-[36%] -translate-y-1/2 rotate-12 opacity-[0.035] dark:opacity-[0.055] lg:block">
           <Image
             src="/brand/logo-mark-transparent.png"
             alt=""
@@ -202,7 +202,7 @@ export function ServicesHub({
           key={group.id}
           id={group.id}
           aria-labelledby={`${group.id}-title`}
-          className="scroll-mt-28 pb-14 pt-16 sm:pb-20 sm:pt-24"
+          className="pb-14 pt-16 sm:pb-20 sm:pt-24"
         >
           <div className="container-site">
             <Reveal>
@@ -212,18 +212,16 @@ export function ServicesHub({
                 </span>
                 <span className="kicker text-gold">{tr(group.kicker)}</span>
                 <span aria-hidden className="h-px w-14 bg-gold/50" />
-              </div>
-              <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-                <h2
-                  id={`${group.id}-title`}
-                  className="font-display text-2xl font-extrabold leading-tight text-balance sm:text-3xl lg:text-4xl"
-                >
-                  {tr(group.title)}
-                </h2>
                 <span className="text-[11px] font-semibold text-muted-foreground">
                   {countLabel(group.services.length)}
                 </span>
               </div>
+              <h2
+                id={`${group.id}-title`}
+                className="mt-5 font-display text-2xl font-extrabold leading-tight text-balance sm:text-3xl lg:text-4xl"
+              >
+                {tr(group.title)}
+              </h2>
               <p className="mt-4 max-w-2xl text-pretty text-sm leading-7 text-muted-foreground sm:text-[15px]">
                 {tr(group.desc)}
               </p>
