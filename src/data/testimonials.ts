@@ -48,7 +48,37 @@ export const AVATAR_DIR = "/images/janus";
 
 /* ------------------------------------------------------- section UI copy */
 
+/* ── SAMPLE copy — used while the records below are illustrative ──
+   These 18 records are NOT approved customer reviews: the names, the
+   quotes and the portraits are illustrative samples of how the section
+   will look. Every string here says so, on screen and to a screen
+   reader, so a single card can never be mistaken for a real client. */
 export const TESTIMONIALS_V2_UI = {
+  badge: { ar: "آراء عملائنا — نماذج توضيحية", en: "Client words — illustrative samples" } as L<string>,
+  title: {
+    ar: "هكذا ستظهر آراء عملائنا هنا.",
+    en: "This is how our clients' words will appear here.",
+  } as L<string>,
+  subtitle: {
+    ar: "هذه الشهادات أُنشئت للعرض فقط — الأسماء والصور والاقتباسات توضيحية، وليست آراء عملاء حقيقيين. تُستبدل بشهادات موثّقة قبل النشر.",
+    en: "These cards are illustrative only — the names, portraits and quotes are samples, not real customers. They are replaced with documented reviews before publishing.",
+  } as L<string>,
+  sampleChip: { ar: "نموذج", en: "Sample" } as L<string>,
+  photoAlt: { ar: "صورة توضيحية", en: "Illustrative portrait" } as L<string>,
+  starsLabel: { ar: "نجوم توضيحية، ليست تقييمًا حقيقيًا", en: "Illustrative stars, not a real rating" } as L<string>,
+  dotLabel: { ar: "شهادة توضيحية", en: "Illustrative testimonial" } as L<string>,
+  prev: { ar: "الشهادة السابقة", en: "Previous testimonial" } as L<string>,
+  next: { ar: "الشهادة التالية", en: "Next testimonial" } as L<string>,
+  pause: { ar: "إيقاف التمرير التلقائي", en: "Pause auto-scroll" } as L<string>,
+  play: { ar: "تشغيل التمرير التلقائي", en: "Resume auto-scroll" } as L<string>,
+  carouselLabel: { ar: "نماذج آراء العملاء", en: "Illustrative client testimonials" } as L<string>,
+} as const;
+
+/* ── APPROVED copy — used once real, owner-confirmed reviews exist ──
+   Nothing in this block is shown today: it exists so that the day the
+   owner supplies documented reviews, the samples and every label that
+   marks them drop out in one line, with no copy to write under pressure. */
+export const TESTIMONIALS_APPROVED_UI = {
   badge: { ar: "آراء عملائنا", en: "Our Clients' Words" } as L<string>,
   title: {
     ar: "ماذا يقول عملاؤنا عن JANUS؟",
@@ -58,10 +88,21 @@ export const TESTIMONIALS_V2_UI = {
     ar: "نفخر بثقة عملائنا، ونسعى دائمًا لتقديم تجربة احترافية تحقق أهدافهم وتضيف قيمة حقيقية لأعمالهم.",
     en: "We take pride in our clients' trust and always strive to deliver a professional experience that achieves their goals and adds real value to their businesses.",
   } as L<string>,
+  sampleChip: { ar: "", en: "" } as L<string>,
+  photoAlt: { ar: "صورة العميل", en: "Client portrait" } as L<string>,
+  starsLabel: { ar: "تقييم ٥ من ٥", en: "Rated 5 out of 5" } as L<string>,
+  dotLabel: { ar: "الشهادة", en: "Testimonial" } as L<string>,
   prev: { ar: "الشهادة السابقة", en: "Previous testimonial" } as L<string>,
   next: { ar: "الشهادة التالية", en: "Next testimonial" } as L<string>,
   pause: { ar: "إيقاف التمرير التلقائي", en: "Pause auto-scroll" } as L<string>,
   play: { ar: "تشغيل التمرير التلقائي", en: "Resume auto-scroll" } as L<string>,
-  starsLabel: { ar: "تقييم ٥ من ٥", en: "Rated 5 out of 5" } as L<string>,
   carouselLabel: { ar: "آراء العملاء", en: "Client testimonials" } as L<string>,
 } as const;
+
+/* ── THE GATE ──────────────────────────────────────────────────
+   Owner-approved reviews go here (name, role, quote, real photo).
+   While this array is empty the section renders the illustrative
+   samples above, fully labelled. As soon as one approved record is
+   added, the samples and every sample label disappear and the
+   section presents real clients only. */
+export const APPROVED_TESTIMONIALS: TestimonialRecord[] = [];

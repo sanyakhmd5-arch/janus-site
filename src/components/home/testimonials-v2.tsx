@@ -7,6 +7,8 @@ import { useLang } from "@/lib/i18n";
 import {
   TESTIMONIALS,
   TESTIMONIALS_V2_UI,
+  TESTIMONIALS_APPROVED_UI,
+  APPROVED_TESTIMONIALS,
   AVATAR_DIR,
 } from "@/data/testimonials";
 import { observeReveal, prefersReducedMotion } from "@/lib/reveal-observer";
@@ -33,7 +35,13 @@ const EASE = "cubic-bezier(.22,.61,.36,1)";
 
 export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
   const { tr, isAr } = useLang();
-  const base = TESTIMONIALS.length;
+  /* The gate: owner-approved reviews win; while there are none the
+     section shows the illustrative samples with every sample label on.
+     Adding one approved record removes the samples and the labels. */
+  const approved = APPROVED_TESTIMONIALS.length > 0;
+  const items = approved ? APPROVED_TESTIMONIALS : TESTIMONIALS;
+  const ui = approved ? TESTIMONIALS_APPROVED_UI : TESTIMONIALS_V2_UI;
+  const base = items.length;
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -167,7 +175,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
   /* ---- extended list with cloned edge items ---- */
   const head = TESTIMONIALS.slice(base - pad);
   const tail = TESTIMONIALS.slice(0, pad);
-  const extended = [...head, ...TESTIMONIALS, ...tail];
+  const extended = [...head, ...items, ...tail];
   const total = extended.length;
 
   /* centre the active card (direction-aware, §3.3) */
@@ -200,15 +208,15 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
           <span className="tv-badge__line" aria-hidden="true" />
           <span className="tv-badge">
             <Quote className="tv-badge__icon" strokeWidth={2} aria-hidden="true" />
-            <span>{tr(TESTIMONIALS_V2_UI.badge)}</span>
+            <span>{tr(ui.badge)}</span>
           </span>
           <span className="tv-badge__line" aria-hidden="true" />
         </p>
         <h2 id="tv-title" className="tv-title" data-rv style={{ ["--rv-delay" as string]: "70ms" }}>
-          {tr(TESTIMONIALS_V2_UI.title)}
+          {tr(ui.title)}
         </h2>
         <p className="tv-subtitle" data-rv style={{ ["--rv-delay" as string]: "140ms" }}>
-          {tr(TESTIMONIALS_V2_UI.subtitle)}
+          {tr(ui.subtitle)}
         </p>
       </div>
 
@@ -216,7 +224,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
         className="tv-stage"
         role="region"
         aria-roledescription="carousel"
-        aria-label={tr(TESTIMONIALS_V2_UI.carouselLabel)}
+        aria-label={tr(ui.carouselLabel)}
         tabIndex={0}
         onKeyDown={onKey}
         onMouseEnter={() => setPaused(true)}
@@ -270,20 +278,27 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
                     {/* RTL: first DOM child renders on the RIGHT — spec wants
                         the five stars on the right, the quote glyph on the
                         left, so stars come first in DOM order. */}
-                    <span
-                      className="tv-card__stars"
-                      role="img"
-                      aria-label={tr(TESTIMONIALS_V2_UI.starsLabel)}
-                    >
-                      {Array.from({ length: 5 }).map((_, s) => (
-                        <Star
-                          key={s}
-                          className="tv-card__star"
-                          strokeWidth={0}
-                          fill="currentColor"
-                          aria-hidden="true"
-                        />
-                      ))}
+                    <span className="tv-card__rating">
+                      <span
+                        className="tv-card__stars"
+                        role="img"
+                        aria-label={tr(ui.starsLabel)}
+                      >
+                        {Array.from({ length: 5 }).map((_, s) => (
+                          <Star
+                            key={s}
+                            className="tv-card__star"
+                            strokeWidth={0}
+                            fill="currentColor"
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </span>
+                      {/* sample marker: sits on the stars row so a screenshot
+                          of a single card can never pass as a real review */}
+                      {!approved && (
+                        <span className="tv-card__sample">{tr(ui.sampleChip)}</span>
+                      )}
                     </span>
                     <Quote className="tv-card__quote" strokeWidth={1.5} aria-hidden="true" />
                   </div>
@@ -292,7 +307,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
                     {avatarsReady ? (
                       <Image
                         src={`${AVATAR_DIR}/${t.avatar}`}
-                        alt={`صورة ${t.name}، ${t.role}`}
+                        alt={`${tr(ui.photoAlt)} — ${t.name}`}
                         width={512}
                         height={512}
                         loading="lazy"
@@ -321,7 +336,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
           <button
             type="button"
             className="tv-ctrl"
-            aria-label={tr(TESTIMONIALS_V2_UI.prev)}
+            aria-label={tr(ui.prev)}
             onClick={() => go(-1)}
           >
             <PrevIcon className="size-5" strokeWidth={2} aria-hidden="true" />
@@ -332,8 +347,8 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
             aria-pressed={playing && !reduced}
             aria-label={
               playing && !reduced
-                ? tr(TESTIMONIALS_V2_UI.pause)
-                : tr(TESTIMONIALS_V2_UI.play)
+                ? tr(ui.pause)
+                : tr(ui.play)
             }
             onClick={() => setPlaying((p) => !p)}
           >
@@ -346,7 +361,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
           <button
             type="button"
             className="tv-ctrl"
-            aria-label={tr(TESTIMONIALS_V2_UI.next)}
+            aria-label={tr(ui.next)}
             onClick={() => go(1)}
           >
             <NextIcon className="size-5" strokeWidth={2} aria-hidden="true" />
@@ -355,8 +370,8 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
 
         {/* pagination dots — one per real testimonial (round-two §3.3);
             the active dot tracks the centred card */}
-        <div className="tv-dots container-site" role="tablist" aria-label={tr(TESTIMONIALS_V2_UI.carouselLabel)}>
-          {TESTIMONIALS.map((t, i) => {
+        <div className="tv-dots container-site" role="tablist" aria-label={tr(ui.carouselLabel)}>
+          {items.map((t, i) => {
             const on = ((phys - pad) % base + base) % base === i;
             return (
               <button
@@ -364,7 +379,7 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
                 type="button"
                 role="tab"
                 aria-selected={on}
-                aria-label={`${tr(TESTIMONIALS_V2_UI.next)} — ${t.name}`}
+                aria-label={`${tr(ui.dotLabel)} ${i + 1}`}
                 className={cn("tv-dot", on && "tv-dot--on")}
                 onClick={() => {
                   go(i - (((phys - pad) % base + base) % base));
