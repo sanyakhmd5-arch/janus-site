@@ -9566,14 +9566,10 @@ html[dir="rtl"] .wd-progress__fill { transform-origin: right; }
   .wd-tech2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
-  .wd-tech2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wd-tech2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-/* 7 groups → 3+3+1 rows: the odd last card (AI) spans the full row
-   instead of leaving two empty cells (same treatment as the dh
-   7-term grid orphan fix) — VLM round-two review. */
-@media (min-width: 768px) {
-  .wd-tech2__card:last-child { grid-column: 1 / -1; }
-}
+/* 8 groups → 4×2 at desktop, 2×4 at tablet: both divide evenly, so no
+   orphan row and no full-span patch needed. */
 .wd-tech2__card {
   border-radius: 1rem;
   border: 1px solid var(--border);

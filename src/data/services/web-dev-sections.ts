@@ -459,7 +459,8 @@ export const WD_LIVE_BUILD = {
 } as const;
 
 /* ── TECHNOLOGY ARCHITECTURE v2 — البنية التقنية (round-two §5.2) ──
- *  Categorized grid (the seven groups supplied by the owner prompt;
+ *  Categorized grid (the groups supplied by the owner prompt, plus
+ *  tooling & workflow;
  *  weak items removed: Localhost, XAMPP, VS Code, Postman, Bootstrap). */
 
 export interface TechGroup {
@@ -489,32 +490,37 @@ export const TECH_ARCH = {
     {
       id: "frontend",
       title: { ar: "الواجهة وتطوير الويب", en: "Frontend & Web Development" },
-      techs: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt", "Tailwind CSS", "SASS", "shadcn/ui", "Framer Motion", "GSAP", "Three.js", "React Three Fiber", "Lottie"],
+      techs: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt", "Tailwind CSS", "SASS", "shadcn/ui", "Framer Motion", "GSAP", "Three.js", "React Three Fiber", "Lottie", "Vite", "Redux Toolkit", "React Hook Form", "Zod", "i18next"],
     },
     {
       id: "backend",
       title: { ar: "الخلفية والأنظمة", en: "Backend & Systems" },
-      techs: ["Node.js", "Express", "NestJS", "PHP", "Laravel", "Python", "Django", "GraphQL", "REST APIs", "WebSockets", "Supabase", "Firebase"],
+      techs: ["Node.js", "Express", "NestJS", "PHP", "Laravel", "Python", "Django", "FastAPI", "GraphQL", "REST APIs", "WebSockets", "tRPC", "Supabase", "Firebase", "JWT & OAuth 2.0", "Webhooks"],
     },
     {
       id: "databases",
       title: { ar: "قواعد البيانات والتخزين", en: "Databases & Storage" },
-      techs: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "Drizzle ORM", "Cloudinary"],
+      techs: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "SQLite", "Turso", "Prisma", "Drizzle ORM", "Meilisearch", "Cloudinary"],
     },
     {
       id: "devops",
       title: { ar: "التشغيل والنشر", en: "DevOps & Deployment" },
-      techs: ["Docker", "Vercel", "Netlify", "AWS", "Cloudflare", "GitHub Actions", "Nginx"],
+      techs: ["Docker", "Vercel", "Netlify", "AWS", "Cloudflare", "GitHub Actions", "Nginx", "CI/CD Pipelines", "DNS & SSL", "Uptime Monitoring"],
+    },
+    {
+      id: "tooling",
+      title: { ar: "الأدوات وسير العمل", en: "Tooling & Workflow" },
+      techs: ["Git", "GitHub", "ESLint", "Prettier", "pnpm", "Turborepo", "Storybook"],
     },
     {
       id: "ecommerce",
       title: { ar: "التجارة الإلكترونية والمدفوعات", en: "E-Commerce & Payments" },
-      techs: ["Shopify", "WooCommerce", "Stripe", "Paymob", "Fawry"],
+      techs: ["Shopify", "WooCommerce", "Stripe", "Paymob", "Fawry", "Apple Pay & Google Pay"],
     },
     {
       id: "design-quality",
       title: { ar: "التصميم والجودة", en: "Design & Quality" },
-      techs: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Playwright", "Jest", "Lighthouse", "Sentry"],
+      techs: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Playwright", "Jest", "Vitest", "Lighthouse", "axe", "Sentry", "WCAG 2.2 AA"],
     },
     {
       id: "ai",

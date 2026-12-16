@@ -10,6 +10,7 @@ import {
   PenNib,
   Brain,
   CaretDown,
+  Wrench,
 } from "@phosphor-icons/react";
 import { useLang } from "@/lib/i18n";
 import { TECH_ARCH } from "@/data/services/web-dev-sections";
@@ -21,10 +22,11 @@ import { cn } from "@/lib/utils";
 /* ============================================================
    Technology Architecture v2 (round-two §5.2) — categorized grid.
 
-   · Seven category cards (frontend / backend / databases / devops /
-     e-commerce / design & quality / AI) — the exact groups supplied
-     by the owner prompt; weak items removed (Localhost, XAMPP,
-     VS Code, Postman, Bootstrap).
+   · Eight category cards (frontend / backend / databases / devops /
+     tooling / e-commerce / design & quality / AI) — the groups supplied
+     by the owner prompt, plus an explicit tooling & workflow group
+     (he asked for more tools listed); weak items kept out (Localhost,
+     XAMPP, VS Code, Postman, Bootstrap).
    · Chips: rounded-full, border var(--border), hover illuminates
      with --cyan-blue and lifts 2px (CSS: .wd-tech2__chip).
    · Motion: each group appears when it enters the viewport; chips
@@ -39,6 +41,7 @@ const GROUP_ICONS: Record<string, typeof Monitor> = {
   backend: HardDrives,
   databases: Database,
   devops: RocketLaunch,
+  tooling: Wrench,
   ecommerce: ShoppingCart,
   "design-quality": PenNib,
   ai: Brain,
@@ -68,6 +71,7 @@ export function TechArchitecture() {
     >
       <div className="container-site">
         <SectionHeader
+          index="VIII"
           kicker={TECH_ARCH.kicker}
           headline={TECH_ARCH.headline}
           copy={TECH_ARCH.copy}

@@ -205,6 +205,7 @@ export function WdWorldMap() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeader
+              index="II"
               kicker={WD_WORLD_MAP.kicker}
               headline={WD_WORLD_MAP.headline}
             />

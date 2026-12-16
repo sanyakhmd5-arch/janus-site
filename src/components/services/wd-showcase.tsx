@@ -66,6 +66,7 @@ export function WdShowcase() {
     <section id="showcase" className="section-pad relative">
       <div className="container-site">
         <SectionHeader
+          index="I"
           kicker={WD_SHOWCASE.kicker}
           headline={WD_SHOWCASE.headline}
           copy={WD_SHOWCASE.copy}

@@ -84,6 +84,7 @@ export function WhatYouGet() {
     >
       <div className="container-site">
         <SectionHeader
+          index="V"
           kicker={WHAT_YOU_GET.kicker}
           headline={WHAT_YOU_GET.headline}
           copy={WHAT_YOU_GET.copy}

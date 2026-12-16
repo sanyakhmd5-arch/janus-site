@@ -81,6 +81,7 @@ export function WdWhyWebsite() {
       `}</style>
       <div className="container-site">
         <SectionHeader
+          index="III"
           kicker={WD_WHY_WEBSITE.kicker}
           headline={WD_WHY_WEBSITE.headline}
           align="center"

@@ -267,6 +267,7 @@ export function WhyJanusService() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeader
+              index="IV"
               kicker={WHY_JANUS_SERVICE.kicker}
               headline={WHY_JANUS_SERVICE.headline}
             />

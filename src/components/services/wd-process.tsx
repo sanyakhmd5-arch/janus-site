@@ -227,6 +227,7 @@ function ProcessMobile() {
 
       <div className="container-site section-pad relative z-[2]">
         <SectionHeader
+          index="VI"
           kicker={WD_PROCESS.kicker}
           headline={WD_PROCESS.headline}
           copy={WD_PROCESS.intro}

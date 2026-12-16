@@ -78,6 +78,7 @@ export function WdLiveBuild() {
     <section id="live-build" className="section-pad border-t" style={{ borderColor: "var(--border)" }}>
       <div className="container-site">
         <SectionHeader
+          index="VII"
           kicker={WD_LIVE_BUILD.kicker}
           headline={WD_LIVE_BUILD.headline}
           copy={WD_LIVE_BUILD.copy}
