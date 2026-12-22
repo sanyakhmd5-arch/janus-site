@@ -181,7 +181,7 @@ export function WdFinalCta() {
               </span>
             </Magnetic>
             <a
-              href="https://wa.me/201127214631"
+              href="https://wa.me/201284539192"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-janus-ghost active:scale-[0.98]"

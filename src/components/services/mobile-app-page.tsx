@@ -208,7 +208,7 @@ export function MobileAppPage() {
                 <span className="sweep" aria-hidden />
                 {tr(MAD_PAGE.ctaBtn)}
               </Link>
-              <a href="https://wa.me/201127214631" target="_blank" rel="noopener noreferrer" className="btn-janus-ghost">
+              <a href="https://wa.me/201284539192" target="_blank" rel="noopener noreferrer" className="btn-janus-ghost">
                 {tr(MAD_PAGE.ctaBtn2)}
               </a>
             </div>
