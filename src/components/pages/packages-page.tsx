@@ -534,7 +534,7 @@ function PackageCard({
           <span className="jp-card__level">
             <span className="jp-card__level-latin">{level.label.en}</span>
             <span className="jp-card__level-dot" aria-hidden="true" />
-            <span className="jp-card__level-ar">{level.ar.ar}</span>
+            <span className="jp-card__level-ar">{tr(level.ar)}</span>
           </span>
           <h3 className="jp-card__title">{tr(pkg.title)}</h3>
           <p className="jp-card__audience">

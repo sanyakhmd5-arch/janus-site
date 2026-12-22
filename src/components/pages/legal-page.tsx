@@ -37,11 +37,11 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
         ]}
       />
 
-      <section className="section-pad pt-14 sm:pt-20">
+      <section className="section-pad pt-14 sm:pt-20" style={{ paddingBottom: "3.5rem" }}>
         <div className="container-site">
           <div className="mx-auto max-w-3xl">
             <div className="mt-2">
-              {LEGAL.points[lang].map((point, i) => (
+              {(kind === "privacy" ? LEGAL.privacyPoints : LEGAL.termsPoints)[lang].map((point, i) => (
                 <Reveal key={i} delay={i * 0.05}>
                   <div className="flex gap-5 border-t py-6" style={{ borderColor: "var(--border)" }}>
                     <span className="font-display text-sm font-bold text-gold">

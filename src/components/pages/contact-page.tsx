@@ -193,7 +193,7 @@ export function ContactPage({
             <Link href="/" className="cv-hero__crumb-home">
               {tr(UI.home)}
             </Link>
-            <Arrow className="cv-hero__crumb-arrow" strokeWidth={2} aria-hidden="true" />
+            <Arrow className="cv-hero__crumb-arrow rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
             <span aria-current="page">{tr(H.breadcrumb)}</span>
           </nav>
           <span className="cv-hero__rule" aria-hidden="true" />
@@ -349,19 +349,19 @@ export function ContactPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="cv-social"
-                        aria-label={s.label}
-                        title={s.label}
+                        aria-label={tr(s.label)}
+                        title={tr(s.label)}
                       >
-                        <SocialGlyph d={SOCIAL_PATHS[s.key].path} title={s.label} />
+                        <SocialGlyph d={SOCIAL_PATHS[s.key].path} title={tr(s.label)} />
                       </a>
                     ) : (
                       /* TODO: official profile URL — enable the link when provided */
                       <span
                         className="cv-social cv-social--disabled"
                         aria-disabled="true"
-                        title={s.label}
+                        title={tr(s.label)}
                       >
-                        <SocialGlyph d={SOCIAL_PATHS[s.key].path} title={s.label} />
+                        <SocialGlyph d={SOCIAL_PATHS[s.key].path} title={tr(s.label)} />
                       </span>
                     )}
                   </li>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, ChevronLeft, CodeXml, Clapperboard, PenTool, TrendingUp } from "lucide-react";
+import { ArrowLeft, ChevronRight, CodeXml, Clapperboard, PenTool, TrendingUp } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { SERVICES_HUB_COPY, SERVICE_GROUPS } from "@/data/services-hub";
 import { SERVICE_VISUALS } from "@/components/services/sv-visuals";
@@ -89,7 +89,7 @@ export function ServicesHub({
           heading drifting in from the reading-start edge, and the category
           index sitting on the end side as the page's own table of contents. */}
       <section
-        className="grain relative overflow-hidden pb-14 pt-28 sm:pb-20 sm:pt-36"
+        className="grain relative overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-32"
         style={{ background: "var(--surface-hero)" }}
       >
         <AmbientGate className="jv3-scan pointer-events-none absolute inset-0 z-[1]" />
@@ -116,11 +116,11 @@ export function ServicesHub({
             <Link href="/" className="jv3-link inline-flex min-h-10 items-center transition-colors hover:text-gold">
               {tr(UI.home)}
             </Link>
-            <ChevronLeft className="size-3 text-foreground/30 rtl:rotate-180" strokeWidth={2} aria-hidden />
+            <ChevronRight className="size-3 text-foreground/30 rtl:rotate-180" strokeWidth={2} aria-hidden />
             <span aria-current="page" className="text-gold">{tr(UI.services)}</span>
           </motion.nav>
 
-          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
@@ -202,7 +202,7 @@ export function ServicesHub({
           key={group.id}
           id={group.id}
           aria-labelledby={`${group.id}-title`}
-          className="pb-14 pt-16 sm:pb-20 sm:pt-24"
+          className="pb-14 pt-12 sm:pb-20 sm:pt-16"
         >
           <div className="container-site">
             <Reveal>

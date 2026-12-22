@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Award,
   ChevronLeft,
+  ChevronRight,
   Earth,
   HeartHandshake,
   Infinity as InfinityIcon,
@@ -158,13 +159,13 @@ function AboutHero({
               </Link>
             </span>
             <span className="flex items-center gap-1.5">
-              <ChevronLeft className="size-3 text-white/35 rtl:rotate-180" strokeWidth={2} />
+              <ChevronRight className="size-3 text-white/35 rtl:rotate-180" strokeWidth={2} />
               <Link href="/about" className="jv3-link transition-colors hover:text-cyan-blue">
                 {tr(UI.about)}
               </Link>
             </span>
             <span className="flex items-center gap-1.5">
-              <ChevronLeft className="size-3 text-white/35 rtl:rotate-180" strokeWidth={2} />
+              <ChevronRight className="size-3 text-white/35 rtl:rotate-180" strokeWidth={2} />
               <span className="text-white/85">{tr(crumb)}</span>
             </span>
           </motion.nav>

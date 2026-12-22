@@ -676,7 +676,7 @@ function JhCta() {
                   no invented numbers (brief: use the project's real
                   contact action after verifying its destination). */}
               <a
-                href="https://wa.me/201127214631"
+                href="https://wa.me/201284539192"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="jh-btn jh-btn--ghost jh-btn--wa"
