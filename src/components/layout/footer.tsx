@@ -11,7 +11,7 @@ import { JanusLogo } from "@/components/janus/logo";
 import { observeReveal } from "@/lib/reveal-observer";
 
 export function Footer({
-  whatsapp = "201127214631",
+  whatsapp = "201284539192",
 }: {
   /** Public WhatsApp number — settings-driven (admin §9.7), with the
       site-wide approved default as fallback. */
@@ -82,7 +82,8 @@ export function Footer({
           </div>
         </div>
 
-        {/* Columns */}
+        {/* Columns — grouped two-up on mobile, twelve-column grid on desktop */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:contents">
         {FOOTER_NAV.map((col) => (
           <nav
             key={col.title.ar}
@@ -110,6 +111,7 @@ export function Footer({
             </ul>
           </nav>
         ))}
+        </div>
 
         <div className="md:col-span-1" />
       </div>
@@ -135,16 +137,12 @@ export function Footer({
                   Opens in a top-level tab: admin pages send
                   X-Frame-Options: DENY (anti-clickjacking), which makes
                   in-iframe navigation fail with "refused to connect". */}
-              <a
-                href="/admin/login"
-                target="_blank"
-                rel="nofollow noopener"
-                aria-label="دخول الإدارة"
-                className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground opacity-70 transition-colors hover:text-gold hover:opacity-100"
-              >
+              {/* plain label — the public footer carries no link or arrow
+                  to the dashboard (owner review) */}
+              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground opacity-70">
                 <Lock className="size-3" strokeWidth={1.9} aria-hidden="true" />
-                <span>الإدارة</span>
-              </a>
+                <span>{tr({ ar: "الإدارة", en: "Admin" })}</span>
+              </span>
             </div>
             {/* Authorship attribution (audit §3.3) — discreet DOM text in the
                 footer, exact approved wording, readable in both themes. */}
