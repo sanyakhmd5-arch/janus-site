@@ -77,7 +77,7 @@ export const LEGAL = {
      note was removed from the public pages; the approved points below
      are the only public legal copy until the owner supplies the final
      reviewed text.) */
-  points: {
+  privacyPoints: {
     ar: [
       "نحترم خصوصية زوار موقعنا وعملائنا، ونتعامل مع بياناتهم بمسؤولية.",
       "نستخدم ما يصلنا عبر نماذج التواصل لغرض واحد: الرد على استفسارك ومناقشة مشروعك.",
@@ -89,6 +89,37 @@ export const LEGAL = {
       "We use what reaches us through contact forms for one purpose: responding to your inquiry and discussing your project.",
       "We do not sell your data or share it with third parties for marketing purposes.",
       "The final version will detail everything: what we collect, why, how long we keep it, and how to request its deletion.",
+    ],
+  },
+  /* Operational Terms & Conditions (owner request, Dec 2026): short,
+     plain clauses — not legal advice. The official contact address is
+     the contact page until the owner supplies a dedicated legal email. */
+  termsPoints: {
+    ar: [
+      "نطاق الخدمة: نقدّم خدمات رقمية تشمل تصميم وتطوير المواقع والتطبيقات، الأنظمة الرقمية، الهوية البصرية، التسويق والمحتوى. النطاق الدقيق لكل مشروع يُحدَّد في عرض السعر أو العقد الموقّع، وما ليس مذكورًا فيه لا يُعدّ داخلًا في الخدمة.",
+      "العرض والسعر: الأسعار المعروضة تقديرية وتُبنى على النطاق المتفق عليه، وتصبح نهائية عند اعتماد العرض كتابيًا. أي إضافة خارج النطاق تُسعَّر في عرض منفصل قبل التنفيذ.",
+      "الدفع: يُسدَّد مقدّم عند بدء المشروع، ويُقسَّم الباقي على مراحل مرتبطة بتسليمات محددة. لا يبدأ التنفيذ قبل استلام المقدّم.",
+      "التعديلات والجولات: يشمل كل تسليم جولتين مراجعة. التعديلات الإضافية أو تغيير الاتجاه بعد الاعتماد تُحسب جولة إضافية بسعر يُتفق عليه قبل تنفيذها.",
+      "ملكية العمل: تنتقل ملكية المخرجات النهائية إلى العميل بعد سداد كامل المستحقات. تبقى الأدوات والمكتبات والمكوّنات العامة المستخدمة في التنفيذ ملكًا لأصحابها.",
+      "السرية: نلتزم بعدم إفشاء بيانات العميل ومعلومات مشروعه لغير القائمين على العمل، ويستمر هذا الالتزام بعد انتهاء المشروع.",
+      "حدود المسؤولية: نلتزم ببذل العناية المهنية في التنفيذ، ولا نتحمّل نتائج القرارات التجارية التي يتخذها العميل، ولا الأضرار غير المباشرة أو خسارة الأرباح، وتبقى مسؤوليتنا في حدود قيمة المشروع.",
+      "الإلغاء والاسترجاع: يمكن إلغاء المشروع كتابيًا في أي وقت؛ يُستحق مقابل الأعمال المنفَّذة حتى تاريخ الإلغاء ويُردّ ما دُفع بالزيادة. المقدّم غير قابل للرد بعد بدء التنفيذ الفعلي.",
+      "استخدام أدوات الذكاء الاصطناعي: قد نستخدم أدوات ذكاء اصطناعي في الإنتاج والتحرير والبحث، مع مراجعة بشرية للمخرجات قبل التسليم. لا تُستخدم بيانات العميل السرية في تدريب أدوات عامة.",
+      "تعديل الشروط: قد نحدّث هذه الشروط عند تغيّر الخدمات أو الأنظمة، ويُعمل بالنسخة المنشورة على الموقع من تاريخ نشرها.",
+      "القانون والتواصل: تخضع هذه الشروط لأحكام القانون المصري، وتختص محاكم القاهرة بأي نزاع ينشأ عنها. لأي استفسار بشأنها تواصل معنا عبر صفحة التواصل في الموقع.",
+    ],
+    en: [
+      "Scope of service: we provide digital services covering website and app design and development, digital systems, brand identity, marketing and content. The exact scope of each project is set in the quotation or signed agreement; anything not listed there is outside the service.",
+      "Quotation and price: published prices are estimates based on the agreed scope and become final when the quotation is approved in writing. Any addition beyond that scope is quoted separately before work starts.",
+      "Payment: a deposit is paid when the project starts, and the balance is split across milestones tied to specific deliverables. Work does not begin before the deposit is received.",
+      "Revisions and rounds: every deliverable includes two review rounds. Further changes, or a change of direction after approval, count as an extra round priced and agreed before it is carried out.",
+      "Ownership of work: ownership of the final deliverables passes to the client once all amounts due are paid in full. Tools, libraries and general components used in production remain the property of their owners.",
+      "Confidentiality: we do not disclose client data or project information to anyone outside the team working on it, and this obligation continues after the project ends.",
+      "Limitation of liability: we commit to professional care in delivery. We are not liable for the outcome of business decisions the client makes, for indirect damages, or for lost profits, and our liability remains limited to the value of the project.",
+      "Cancellation and refunds: a project can be cancelled in writing at any time. Work completed up to the cancellation date is payable and any overpayment is refunded. The deposit is non-refundable once production has actually begun.",
+      "Use of AI tools: we may use AI tools for production, editing and research, with human review of the output before delivery. Confidential client data is not used to train public tools.",
+      "Changes to these terms: we may update these terms when our services or systems change; the version published on this site applies from the date it is posted.",
+      "Law and contact: these terms are governed by Egyptian law, and the courts of Cairo have jurisdiction over any dispute arising from them. For any question about them, reach us through the contact page on this site.",
     ],
   },
 } as const;
@@ -345,10 +376,10 @@ export const CONTACT_V2_PREFILL_MAP: Record<string, string> = {
    ------------------------------------------------------------------ */
 export const SOCIALS = [
   /* TODO: official profile URL */
-  { key: "linkedin", label: "لينكد إن", url: null },
-  { key: "youtube", label: "يوتيوب", url: "https://www.youtube.com/@janusdigitalagency" },
+  { key: "linkedin", label: { ar: "لينكد إن", en: "LinkedIn" } as L<string>, url: null },
+  { key: "youtube", label: { ar: "يوتيوب", en: "YouTube" } as L<string>, url: "https://www.youtube.com/@janusdigitalagency" },
   /* TODO: official profile URL */
-  { key: "instagram", label: "إنستجرام", url: null },
-  { key: "x", label: "إكس", url: "https://x.com/janus_agency" },
-  { key: "facebook", label: "فيسبوك", url: "https://www.facebook.com/janusdigitalagency" },
+  { key: "instagram", label: { ar: "إنستجرام", en: "Instagram" } as L<string>, url: null },
+  { key: "x", label: { ar: "إكس", en: "X" } as L<string>, url: "https://x.com/janus_agency" },
+  { key: "facebook", label: { ar: "فيسبوك", en: "Facebook" } as L<string>, url: "https://www.facebook.com/janusdigitalagency" },
 ] as const;
