@@ -173,7 +173,7 @@ function AboutHero({
             initial={reduced ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08 }}
-            className="flex flex-col items-start gap-4"
+            className="flex flex-col items-start gap-4 max-md:gap-6"
           >
             <span className="kicker text-cyan-blue">{tr(kicker)}</span>
             {headingTech && !reduced ? (
