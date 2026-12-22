@@ -302,12 +302,12 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
                     </span>
                     <Quote className="tv-card__quote" strokeWidth={1.5} aria-hidden="true" />
                   </div>
-                  <blockquote className="tv-card__quote-text">{t.quote}</blockquote>
+                  <blockquote className="tv-card__quote-text">{isAr ? t.quote : t.quoteEn}</blockquote>
                   <figcaption className="tv-card__who">
                     {avatarsReady ? (
                       <Image
                         src={`${AVATAR_DIR}/${t.avatar}`}
-                        alt={`${tr(ui.photoAlt)} — ${t.name}`}
+                        alt={`${tr(ui.photoAlt)} — ${isAr ? t.name : t.nameEn}`}
                         width={512}
                         height={512}
                         loading="lazy"
@@ -318,12 +318,12 @@ export function TestimonialsV2({ avatarsReady }: { avatarsReady: boolean }) {
                         className="tv-card__avatar tv-card__avatar--ph"
                         aria-hidden="true"
                       >
-                        {t.name.trim().charAt(0)}
+                        {(isAr ? t.name : t.nameEn).trim().charAt(0)}
                       </span>
                     )}
                     <span className="tv-card__id">
-                      <span className="tv-card__name">{t.name}</span>
-                      <span className="tv-card__role">{t.role}</span>
+                      <span className="tv-card__name">{isAr ? t.name : t.nameEn}</span>
+                      <span className="tv-card__role">{isAr ? t.role : t.roleEn}</span>
                     </span>
                   </figcaption>
                 </figure>
