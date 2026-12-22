@@ -7,7 +7,7 @@ import type { L } from "@/lib/i18n";
  * promises. Do not rewrite approved copy.
  */
 
-export const SEO_WHATSAPP = "https://wa.me/201127214631" as const;
+export const SEO_WHATSAPP = "https://wa.me/201284539192" as const;
 
 export const SEO_PAGE = {
   meta: {

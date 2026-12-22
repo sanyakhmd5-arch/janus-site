@@ -601,7 +601,7 @@ export const CONSULT = {
     ar: "فريق JANUS جاهز للتحدث عن مشروعك — اضغط للتواصل عبر واتساب",
     en: "The JANUS team ready to talk about your project — click to chat on WhatsApp",
   } as L<string>,
-  whatsappUrl: "https://wa.me/201127214631" as string,
+  whatsappUrl: "https://wa.me/201284539192" as string,
   caption: {
     ar: "اضغط على الصورة — نكمل الحديث على واتساب",
     en: "Tap the image — we continue the conversation on WhatsApp",

@@ -65,7 +65,7 @@ export interface GdFaq {
 }
 
 /** Verified contact channels (footer row, Task 47 §11). */
-export const GD_CONSULT_URL = "https://wa.me/201127214631";
+export const GD_CONSULT_URL = "https://wa.me/201284539192";
 
 export const GD_PAGE = {
   /* ---------- Section 1 — Hero ---------- */
