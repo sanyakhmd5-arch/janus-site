@@ -8536,6 +8536,16 @@ html.motion-ok [data-rv].is-visible {
 .janus-nav.nav-hidden {
   transform: translateY(-100%);
 }
+/* Light theme only: from the very top of the page the header keeps a
+   readable cream bar with a hairline rule - the hero art behind it is
+   dark, so navy links were unreadable. Dark theme keeps its transparent
+   header. Scrolled state is untouched (it already sets both). */
+html:not(.dark) .janus-nav:not(.is-scrolled) {
+  background: var(--navbar-bg);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .nav-active-ind {
   position: absolute;
   bottom: -2px;
@@ -8645,7 +8655,7 @@ html.motion-ok [data-rv].is-visible {
   height: 420px;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 26, 51, 0.25), rgba(7, 26, 51, 0.92));
+  background: linear-gradient(180deg, rgba(7, 26, 51, 0.42), rgba(7, 26, 51, 0.95));
   display: none;
 }
 @media (max-width: 1023px) {
@@ -8658,6 +8668,50 @@ html.motion-ok [data-rv].is-visible {
 }
 @media (min-width: 1024px) {
   .cv-hero__inner { max-width: 45%; }
+}
+/* Copy legibility over the hero art (owner review, Dec 2026): a scrim
+   behind the text column on desktop, and light copy over the photo on
+   mobile - the title, description and feature row stay readable in both
+   themes. */
+@media (min-width: 1024px) {
+  .cv-hero__inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: -2.5rem;
+    inset-inline-start: -2rem;
+    width: min(120%, 840px);
+    pointer-events: none;
+    background: linear-gradient(
+      to left,
+      var(--background) 44%,
+      color-mix(in srgb, var(--background) 62%, transparent) 76%,
+      transparent 100%
+    );
+  }
+  html[dir="ltr"] .cv-hero__inner::before {
+    background: linear-gradient(
+      to right,
+      var(--background) 44%,
+      color-mix(in srgb, var(--background) 62%, transparent) 76%,
+      transparent 100%
+    );
+  }
+}
+@media (max-width: 1023px) {
+  .cv-hero__title { color: #F5F2EA; }
+  .cv-hero__desc { color: rgba(245, 242, 234, 0.92); }
+  .cv-hero__crumb { color: rgba(245, 242, 234, 0.84); }
+  .cv-hero__feature { color: rgba(245, 242, 234, 0.92); }
+  .cv-hero__feature-icon {
+    color: #F5F2EA;
+    border-color: rgba(245, 242, 234, 0.4);
+    background: rgba(245, 242, 234, 0.12);
+  }
+  .cv-hero__feature-sep { background: rgba(245, 242, 234, 0.32); }
+  .cv-hero__rule { background: linear-gradient(to left, #F5F2EA, transparent); }
+  html[dir="ltr"] .cv-hero__rule { background: linear-gradient(to right, #F5F2EA, transparent); }
+  .cv-hero__crumb-home { color: #F5F2EA; }
 }
 .cv-hero__crumb {
   display: flex;

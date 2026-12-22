@@ -4,11 +4,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLang } from "@/lib/i18n";
 import { UI } from "@/data/ui";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 
 export default function NotFound() {
   const { tr } = useLang();
   return (
-    <section className="grain relative flex min-h-[86vh] items-center overflow-hidden" style={{ background: "var(--surface-hero)" }}>
+    <>
+      <Navbar />
+      <main id="main" className="flex-1">
+    <section className="grain relative flex min-h-[76vh] items-center overflow-hidden" style={{ background: "var(--surface-hero)" }}>
       <div className="container-site relative z-[2] flex flex-col items-center py-32 text-center">
         {/* Official JANUS master logo (brand-identity rule) — genuine
             alpha channel, natural 585:640 ratio, displayed directly on
@@ -46,5 +51,8 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+      </main>
+      <Footer />
+    </>
   );
 }
