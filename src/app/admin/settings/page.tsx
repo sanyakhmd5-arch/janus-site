@@ -41,7 +41,7 @@ export default async function AdminSettingsPage() {
               defaultValue={whatsapp ?? DEFAULT_WHATSAPP}
               className="admin-input"
               dir="ltr"
-              placeholder="201127214631"
+              placeholder="201284539192"
               pattern="[0-9+ ]{10,20}"
             />
             <p className="admin-note">
