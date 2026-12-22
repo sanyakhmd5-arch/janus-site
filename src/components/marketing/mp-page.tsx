@@ -52,6 +52,7 @@ import {
   Video,
   CalendarDays,
   ChevronLeft,
+  ChevronRight,
   ArrowLeft,
   ArrowRight,
   Play,
@@ -230,7 +231,7 @@ function MpHero() {
             transition={{ duration: 0.55 }}
           >
             <Link href="/marketing">{tr2(D.hero.crumbHub, isAr)}</Link>
-            <ChevronLeft className="mp-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="mp-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
             <span className="mp-crumb__cur">{tr2(D.hero.crumbHere, isAr)}</span>
           </motion.nav>
 

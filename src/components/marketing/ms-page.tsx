@@ -53,6 +53,7 @@ import {
   Split,
   Briefcase,
   ChevronLeft,
+  ChevronRight,
   ArrowLeft,
   ArrowRight,
   type LucideIcon,
@@ -235,7 +236,7 @@ function MsHero() {
             transition={{ duration: 0.55 }}
           >
             <Link href="/marketing">{tr2(D.hero.crumbHub, isAr)}</Link>
-            <ChevronLeft className="ms-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="ms-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
             <span className="ms-crumb__cur">{tr2(D.hero.crumbHere, isAr)}</span>
           </motion.nav>
 

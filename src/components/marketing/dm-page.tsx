@@ -216,7 +216,7 @@ function DmHero() {
             transition={{ duration: 0.55 }}
           >
             <Link href="/">{tr2(D.hero.crumbHome, isAr)}</Link>
-            <ChevronLeft className="dm-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
+            <ChevronRight className="dm-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
             <Link href="/marketing">{tr2(D.hero.crumbHub, isAr)}</Link>
             <ChevronLeft className="dm-crumb__sep rtl:rotate-180" strokeWidth={2} aria-hidden="true" />
             <span className="dm-crumb__cur">{tr2(D.hero.crumbHere, isAr)}</span>
