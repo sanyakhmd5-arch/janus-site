@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLang } from "@/lib/i18n";
 import { JanusEmblem } from "@/components/janus/emblem";
@@ -115,7 +115,7 @@ export function PageHero({
             return (
               <span key={c.href} className="flex items-center gap-2">
                 {i > 0 && (
-                  <ChevronLeft
+                  <ChevronRight
                     aria-hidden
                     className="size-3 text-foreground/30 rtl:rotate-180"
                   />
