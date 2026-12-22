@@ -562,7 +562,9 @@ export function AboutStory({
                 {ABOUT_STORY.closingLine}
               </p>
               <p className="mt-3 font-display text-2xl font-extrabold leading-relaxed">
-                {ABOUT_STORY.closingAr}
+                {lang === "ar"
+                  ? ABOUT_STORY.closingAr
+                  : "We see further, think ahead, and build what comes next."}
               </p>
             </div>
           </Reveal>
