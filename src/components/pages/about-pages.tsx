@@ -74,7 +74,7 @@ function AboutHero({
 
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="about-hero-stage relative h-[clamp(400px,60svh,540px)] w-full md:h-[clamp(460px,63svh,660px)]">
+      <div className="about-hero-stage relative h-[clamp(470px,66svh,560px)] w-full md:h-[clamp(460px,63svh,660px)]">
         <motion.div
           className="absolute inset-0"
           {...(imageMotion && !reduced
@@ -144,8 +144,8 @@ function AboutHero({
           />
         )}
       </div>
-      <div className="container-site absolute inset-0 flex translate-y-[10px] items-center pt-20 md:translate-y-[12px]">
-        <div className="flex max-w-xl flex-col items-start gap-5 mr-auto">
+      <div className="container-site absolute inset-0 flex translate-y-[10px] items-center pt-24 md:translate-y-[12px] md:pt-20">
+        <div className="flex max-w-xl flex-col items-start gap-5 max-md:gap-6 mr-auto">
           <motion.nav
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -381,7 +381,7 @@ export function AboutStory({
             </div>
 
             <div className="order-first lg:order-last lg:col-span-5">
-              <motion.div ref={figRef} style={{ y: figY }} className="relative mx-auto max-w-[400px]">
+              <motion.div ref={figRef} style={{ y: figY }} className="relative mx-auto max-w-[440px] lg:max-w-[540px]">
                 <div
                   aria-hidden
                   className="absolute inset-x-[6%] top-[8%] bottom-[4%]"
@@ -619,6 +619,10 @@ function MissionOrbit() {
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
+              <mask id="mr-word-gap">
+                <rect x="0" y="0" width="640" height="520" fill="#fff" />
+                <rect x="210" y="234" width="220" height="70" rx="12" fill="#000" />
+              </mask>
               <filter id="mr-comet-glow" x="-120%" y="-120%" width="340%" height="340%">
                 <feGaussianBlur stdDeviation="3.5" />
               </filter>
@@ -636,6 +640,7 @@ function MissionOrbit() {
                 }
               `}</style>
             </defs>
+            <g mask="url(#mr-word-gap)">
             <g opacity="0.4" filter="url(#mr-glow)">
               <circle cx="210" cy="260" r="190" fill="none" stroke="url(#mr-a)" strokeWidth="3" />
               <circle cx="430" cy="260" r="190" fill="none" stroke="url(#mr-b)" strokeWidth="3" />
@@ -660,6 +665,7 @@ function MissionOrbit() {
               <circle cx="210" cy="260" r="190" fill="none" stroke="rgba(214,240,255,0.9)" strokeWidth="2" strokeDasharray="96 1097.8052083641214" strokeLinecap="round" className="mr-comet-a" />
               <circle cx="430" cy="260" r="190" fill="none" stroke="rgba(194,232,255,0.85)" strokeWidth="2" strokeDasharray="96 1097.8052083641214" strokeLinecap="round" className="mr-comet-b" />
             </g>
+            </g>
             <g>
               <circle cx="320" cy="105.08066615170333" r="4.5" fill="#20CFFF" opacity="0.9" />
               <circle cx="320" cy="105.08066615170333" r="10" fill="none" stroke="rgba(32,207,255,0.4)" strokeWidth="1" />
@@ -678,10 +684,13 @@ function MissionOrbit() {
             <line x1="264" y1="296" x2="376" y2="296" stroke="rgba(32,207,255,0.5)" strokeWidth="1.5" strokeLinecap="round" />
             {/* pillar nodes */}
             {[
-              { t: [210, 100], d: "M2 12l4-4 3 3 3-3 4 4-3 3-2-2-2 2-3-3z M6 8l4 4" },
-              { t: [590, 148], d: "M2 18l5-5 3 3 6-7 M13 9h4v4" },
-              { t: [430, 420], d: "M9 18h6 M10 21h4 M12 3a6 6 0 0 1 4 10c-.7.6-1 1.4-1 2H9c0-.6-.3-1.4-1-2a6 6 0 0 1 4-10z" },
-              { t: [50, 372], d: "M11 2l9 5-9 5-9-5 9-5z M2 12l9 5 9-5 M2 17l9 5 9-5" },
+              /* 135 deg on the first ring, 45 / 315 deg on the second, 225 deg
+                 back on the first: four icons, 90 deg apart, mirrored around
+                 the centre line so the four pillars read as equal points. */
+              { t: [76, 126], d: "M2 12l4-4 3 3 3-3 4 4-3 3-2-2-2 2-3-3z M6 8l4 4" },
+              { t: [564, 126], d: "M2 18l5-5 3 3 6-7 M13 9h4v4" },
+              { t: [564, 394], d: "M9 18h6 M10 21h4 M12 3a6 6 0 0 1 4 10c-.7.6-1 1.4-1 2H9c0-.6-.3-1.4-1-2a6 6 0 0 1 4-10z" },
+              { t: [76, 394], d: "M11 2l9 5-9 5-9-5 9-5z M2 12l9 5 9-5 M2 17l9 5 9-5" },
             ].map((n, i) => (
               <g key={i} transform={`translate(${n.t[0]}, ${n.t[1]})`} style={{ transition: "opacity .3s" }}>
                 <g>
@@ -911,17 +920,17 @@ export function AboutMission() {
             <div className="relative flex flex-col gap-9">
               {ABOUT_MISSION.pillars.map((p, i) => (
                 <Reveal key={i} delay={i * 0.07}>
-                  <div className={`flex items-center gap-4 ${i % 2 === 1 ? "flex-row-reverse" : ""}`}>
-                    <span
-                      className="relative grid size-14 shrink-0 place-items-center rounded-full border bg-card shadow-[0_0_26px_-6px_rgba(22,140,255,0.55)]"
-                      style={{ borderColor: "rgba(22,140,255,0.45)" }}
-                    >
-                      {pillarIcon(i)}
-                    </span>
+                  <div className="flex items-center gap-4">
                     <div
                       className="flex-1 rounded-sm border bg-card/70 p-5 backdrop-blur-sm"
                       style={{ borderColor: "var(--border)" }}
                     >
+                      <span
+                        className="relative mb-3 grid size-12 place-items-center rounded-full border bg-card shadow-[0_0_26px_-6px_rgba(22,140,255,0.55)]"
+                        style={{ borderColor: "rgba(22,140,255,0.45)" }}
+                      >
+                        {pillarIcon(i)}
+                      </span>
                       <h3 className="font-display text-lg font-bold leading-snug">{tr(p.title)}</h3>
                       <p className="mt-2 text-[13.5px] leading-6 text-muted-foreground">{tr(p.desc)}</p>
                     </div>

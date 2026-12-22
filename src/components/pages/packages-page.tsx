@@ -1509,6 +1509,24 @@ export function PackagesPage({
     stabRefs.current[i] = el;
   }, []);
 
+  /* Mobile floating "services" button (owner review, Dec 2026): it used to
+     sit fixed on top of the package cards. It now appears only after the
+     package block has scrolled past, so it never covers a card or its CTA
+     while the visitor is reading them. */
+  useEffect(() => {
+    const el = document.querySelector('[aria-labelledby="jp-service-title"]');
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[0];
+        setPastPanel(!e.isIntersecting && e.boundingClientRect.bottom < 0);
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   /* ------------------------------------------------------ URL state (§5.4) */
 
   useEffect(() => {
