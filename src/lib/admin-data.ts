@@ -140,7 +140,7 @@ export async function setSetting(key: string, value: string): Promise<void> {
 
 /* ── public contact channel (settings-aware, with safe fallback) ──── */
 
-export const DEFAULT_WHATSAPP = "201127214631";
+export const DEFAULT_WHATSAPP = "201284539192";
 
 export async function getPublicWhatsApp(): Promise<string> {
   const v = await getSetting("contact:whatsapp");
