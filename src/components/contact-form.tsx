@@ -386,7 +386,7 @@ export function ContactForm({
           <button
             type="submit"
             disabled={form.formState.isSubmitting}
-            className="btn-janus disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-janus whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span className="sweep" aria-hidden />
             {form.formState.isSubmitting ? (
